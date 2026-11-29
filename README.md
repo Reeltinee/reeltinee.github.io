@@ -18,7 +18,6 @@ disagrees with the app or the server:
 | Support | reeltinee-ios `docs/app-store/SUPPORT.md` |
 | Roadmap | [reeltinee](https://github.com/reeltinee/reeltinee) `ROADMAP.md` |
 | Self-host | reeltinee `README.md`, from Requirements to Known limitations, plus "Your sources and the law" |
-| Screenshots | reeltinee `docs/screenshots/` |
 | Release numbers and downloads | each repository's latest GitHub release |
 
 To change those pages, change the source. The site rebuilds on every push here,
@@ -29,6 +28,14 @@ The home and download pages, the layout and the brand assets live here. The
 assets in `public/brand/` come from reeltinee-ios `Branding/assets/`: the header
 wordmarks are `logos/wordmark-{dark,light}-small.svg`, and the touch icon and
 favicon come from `icons/ios-mid-century{,-small}.png`.
+
+## Screenshots
+
+`public/shots/` holds the site's own screenshots, taken on the demo server (an
+invented catalogue) as its `screenshots` account: `home-desktop` (Home at 1440),
+`home-shelves` (the same page scrolled to the shelves), `home-tv` (1920, keyboard
+focus on the Continue Watching row, the backdrop following it), `home-phone`
+(390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch). Retake them when the UI changes.
 
 ## Settings
 

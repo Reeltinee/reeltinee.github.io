@@ -3,7 +3,7 @@
 //   - the privacy policy: the same text the iPhone/Apple TV app shows
 //   - the support page: the text the App Store listing points at
 //   - the roadmap and the self-hosting guide: from the server's repository
-//   - screenshots and the latest release numbers
+//   - the latest release numbers
 //
 // Sources are GitHub's public repositories. SITE_SOURCES=<dir> reads local
 // clones instead (<dir>/reeltinee, <dir>/reeltinee-ios, <dir>/reeltinee-android).
@@ -14,7 +14,6 @@ const ORG = "reeltinee";
 const local = process.env.SITE_SOURCES;
 const root = new URL("..", import.meta.url).pathname;
 const gen = join(root, "src", "generated");
-const pub = join(root, "public", "generated");
 
 const headers = { "User-Agent": "reeltinee-site-build" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -94,10 +93,6 @@ await out("selfhost.md", [
 await out("law.md", section(readme, "Your sources and the law", "Origins")
   .replace(/^## .*\n+/, ""));
 
-await mkdir(join(pub, "screenshots"), { recursive: true });
-for (const f of ["home.jpg", "guide.jpg", "detail-movie.jpg", "player-menu.jpg", "home-phone.jpg", "player-phone.jpg"]) {
-  await writeFile(join(pub, "screenshots", f), await get("reeltinee", `docs/screenshots/${f}`, true));
-}
 
 const releases = {
   server: await latestRelease("reeltinee"),
