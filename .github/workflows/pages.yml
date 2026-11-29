@@ -1,0 +1,60 @@
+name: Pages
+
+# Builds the site and publishes it to GitHub Pages. It rebuilds on a push, every
+# Monday, and when another Reeltinee repository asks (repository_dispatch
+# "content-changed"), so the privacy policy, support page, roadmap and release
+# numbers follow their sources.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  repository_dispatch:
+    types: [content-changed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_SUPPORT_CONTACT: ${{ vars.SITE_SUPPORT_CONTACT }}
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ASTRO_TELEMETRY_DISABLED: "1"
+      - run: node scripts/check-site.mjs
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,7 @@
+---
+import Prose from "../layouts/Prose.astro";
+import { synced } from "../lib";
+---
+<Prose title="Privacy policy" description="Reeltinee's privacy policy: the developer receives nothing.">
+  <Fragment set:html={synced("privacy.md")} />
+</Prose>

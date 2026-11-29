@@ -1,0 +1,11 @@
+---
+import Prose from "../layouts/Prose.astro";
+import { synced, releases, GH } from "../lib";
+const v = releases.server?.tag;
+---
+<Prose title="Self-host Reeltinee" description="Run your own Reeltinee server with Docker." lead={`A Reeltinee server runs in Docker on a Linux machine. ${v ? `The current release is ${v}.` : ""} The full guide is the server's README on GitHub; this page is its setup part.`}>
+  <p><a class="button" href={`${GH}/reeltinee#readme`}>Full guide on GitHub</a></p>
+  <Fragment set:html={synced("selfhost.md")} />
+  <h2 id="your-sources-and-the-law">Your sources and the law</h2>
+  <Fragment set:html={synced("law.md")} />
+</Prose>

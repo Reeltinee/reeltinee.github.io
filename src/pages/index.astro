@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { GH } from "../lib";
+const features = [
+  ["Live TV with a guide", "Tuners, Xtream providers and M3U playlists, with XMLTV guides, catch-up and recordings. Channels start in seconds, and people watching the same channel share one tuner."],
+  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. The same film in two libraries is listed once, with resume points and favorites."],
+  ["Plays without converting", "The Reeltinee engine decodes broadcast video and original files in the browser, so the server converts only what a device can't play."],
+  ["Every screen in the house", "The web app on any browser, native apps for iPhone, iPad, Apple TV and Google TV, plus AirPlay and Chromecast."],
+  ["Accounts for the household", "Passwords, single sign-on, or a code typed on another device for the TV. Groups decide who sees which source."],
+  ["Yours, privately", "It runs on your own machine. No analytics, no tracking, nothing sent to us. Free and open source."],
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="copy">
+        <p class="eyebrow">Self-hosted TV</p>
+        <h1>Live TV, films and series, from your own server.</h1>
+        <p class="lead">Reeltinee brings the channels and libraries you already have into one guide and one player, on every screen in the house.</p>
+        <p class="cta">
+          <a class="button" href="/download/">Download</a>
+          <a class="button ghost" href="/self-host/">Run a server</a>
+        </p>
+        <p class="tagline">Every day's a matinee.</p>
+      </div>
+      <figure class="shot">
+        <img src="/generated/screenshots/home.jpg" alt="Reeltinee's home page: continue watching, and rows of films and series" width="1600" height="1000" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap features" aria-labelledby="f">
+    <h2 id="f" class="sr">What it does</h2>
+    <ul>
+      {features.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap gallery" aria-labelledby="g">
+    <h2 id="g">A guide made for browsing</h2>
+    <div class="grid">
+      <img src="/generated/screenshots/guide.jpg" alt="The live TV guide" loading="lazy" width="1600" height="1000">
+      <img src="/generated/screenshots/detail-movie.jpg" alt="A film's page with ratings and versions" loading="lazy" width="1600" height="1000">
+      <img src="/generated/screenshots/player-menu.jpg" alt="The player and its settings menu" loading="lazy" width="1600" height="1000">
+      <div class="phones">
+        <img src="/generated/screenshots/home-phone.jpg" alt="Home on a phone" loading="lazy">
+        <img src="/generated/screenshots/player-phone.jpg" alt="The player on a phone" loading="lazy">
+      </div>
+    </div>
+    <p class="muted small">Screenshots use an invented catalogue.</p>
+  </section>
+
+  <section class="wrap note">
+    <h2>Bring your own sources</h2>
+    <p>Reeltinee includes no channels, films or playlists, and doesn't find them for you. It plays what you already have: your tuner, your subscriptions, your libraries. <a href="/self-host/#your-sources-and-the-law">Your sources and the law</a>.</p>
+    <p><a class="button ghost" href={GH}>Source code on GitHub</a></p>
+  </section>
+</Base>
+<style>
+  .hero { padding: 3.5rem 0 3rem; background:
+    radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--action) 22%, transparent), transparent 60%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.6rem 0; }
+  .shot { margin: 0; }
+  .shot img, .grid img { border-radius: 12px; box-shadow: 0 24px 60px var(--shadow); border: 1px solid var(--rule); display: block; }
+  .features ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .features li { background: var(--surface); border-radius: 12px; padding: 1.2rem 1.4rem; border: 1px solid var(--rule); }
+  .features h3 { margin: 0 0 .3em; color: var(--accent); }
+  .features p { margin: 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+  .small { font-size: .9rem; }
+  .note > * { max-width: 760px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 860px) {
+    .hero-grid, .grid { grid-template-columns: 1fr; }
+    .features ul { grid-template-columns: 1fr; }
+  }
+</style>

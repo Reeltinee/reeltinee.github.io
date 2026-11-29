@@ -1,0 +1,10 @@
+---
+import Prose from "../layouts/Prose.astro";
+import { synced } from "../lib";
+---
+<Prose title="Support" description="Getting started with Reeltinee, common questions and how to get help.">
+  <Fragment set:html={synced("support.md")} />
+  <h2>Running a server</h2>
+  <p>Setting up or running a Reeltinee server: see <a href="/self-host/">Self-host</a>, and report problems on
+  <a href="https://github.com/reeltinee/reeltinee/issues">GitHub</a>. We can't help find channels, playlists or other sources.</p>
+</Prose>

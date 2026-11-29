@@ -1,0 +1,69 @@
+/* Colours from the Reeltinee brand tokens (reeltinee-ios Branding/tokens/reeltinee.json). */
+/* Dark: Mid-Century Modern (the apps' default). Light: Paper (the brand's web/light tokens).
+   The visitor's system setting picks one (owner, 2026-11-29). */
+:root {
+  --bg: #102B2D; --surface: #15484A; --raised: #1D5A5C;
+  --text: #F7E9DB; --muted: #B6D1CE; --accent: #F49A85;
+  --action: #E9705C; --action-text: #102B2D; --highlight: #F6B347;
+  --focus: #F7E9DB; --rule: rgba(247, 233, 219, .14); --shadow: rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F7E9DB; --surface: #FFFFFF; --raised: #FFFFFF;
+    --text: #102B2D; --muted: #3F5F60; --accent: #A9362A;
+    --action: #A9362A; --action-text: #FFFFFF; --highlight: #0E7C7B;
+    --focus: #0E7C7B; --rule: rgba(16, 43, 45, .14); --shadow: rgba(16, 43, 45, .25);
+    color-scheme: light;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1.0625rem/1.6 "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: "Barlow Condensed", "DM Sans", sans-serif; font-weight: 600; line-height: 1.1; letter-spacing: .01em; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 0 0 .4em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 2em 0 .5em; }
+h3 { font-size: 1.4rem; margin: 1.6em 0 .4em; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+code { font: .92em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; background: var(--surface); padding: .1em .35em; border-radius: 5px; }
+pre { background: var(--surface); padding: 1rem 1.2rem; border-radius: 12px; overflow-x: auto; border: 1px solid var(--rule); }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid var(--rule); padding: .5em .6em; text-align: left; vertical-align: top; }
+blockquote { margin: 1em 0; padding: .2em 1.2em; border-left: 4px solid var(--action); background: var(--surface); border-radius: 0 12px 12px 0; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem 1rem; z-index: 10; }
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.prose { width: min(760px, 100% - 2.5rem); margin-inline: auto; padding: 2.5rem 0 4rem; }
+.prose h2:first-child { margin-top: .5em; }
+
+header.site { border-bottom: 1px solid var(--rule); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; flex-wrap: wrap; }
+header.site .brand img { display: block; height: 40px; width: auto; }
+nav.main { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+nav.main a { color: var(--text); text-decoration: none; font-weight: 500; }
+nav.main a:hover, nav.main a[aria-current="page"] { color: var(--accent); }
+
+.button { display: inline-flex; align-items: center; gap: .5em; padding: .8em 1.4em; border-radius: 14px; font-weight: 700; text-decoration: none; background: var(--action); color: var(--action-text); border: 2px solid var(--action); }
+.button.ghost { background: transparent; color: var(--text); border-color: var(--rule); }
+.button:hover { filter: brightness(1.08); }
+
+footer.site { border-top: 1px solid var(--rule); color: var(--muted); font-size: .95rem; padding: 2rem 0 3rem; margin-top: 3rem; }
+footer.site .wrap { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+footer.site a { color: var(--muted); }
+footer.site nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.tagline { font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; letter-spacing: .04em; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 700; color: var(--highlight); }
+.muted { color: var(--muted); }
+@media (max-width: 600px) {
+  nav.main { gap: .3rem 1.1rem; font-size: .95rem; }
+  header.site .brand img { height: 34px; }
+}
