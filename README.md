@@ -31,7 +31,7 @@ The home and download pages, the layout and the brand assets in `public/brand/`
 ## Settings
 
 Repository variables:
-- `SITE_URL`: the address the site is served at (default `https://reeltinee.github.io`).
+- `SITE_URL`: the address the site is served at (default `https://reeltinee.app`).
 - `SITE_SUPPORT_CONTACT`: the support email shown on the support page (default `support@reeltinee.app`).
 
 ## Working on it
