@@ -25,8 +25,10 @@ To change those pages, change the source. The site rebuilds on every push here,
 every Monday, and when a source repository sends a `content-changed`
 `repository_dispatch`. You can also run the workflow by hand.
 
-The home and download pages, the layout and the brand assets in `public/brand/`
-(from reeltinee-ios `Branding/kit/`) live here.
+The home and download pages, the layout and the brand assets live here. The
+assets in `public/brand/` come from reeltinee-ios `Branding/assets/`: the header
+wordmarks are `logos/wordmark-{dark,light}-small.svg`, and the touch icon and
+favicon come from `icons/ios-mid-century{,-small}.png`.
 
 ## Settings
 
