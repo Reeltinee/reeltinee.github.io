@@ -1,11 +1,54 @@
 ---
 import Base from "../layouts/Base.astro";
 import { GH } from "../lib";
-const features = [
-  ["Live TV with a guide", "Tuners, Xtream providers and M3U playlists, with XMLTV guides, catch-up and recordings. Channels start in seconds, and people watching the same channel share one tuner."],
-  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. The same film in two libraries is listed once, with resume points and favorites."],
+
+// Screenshots live in public/shots/, taken on the demo server with an invented
+// catalogue (README, "Screenshots").
+const sections = [
+  {
+    id: "continue",
+    title: "Continue Watching",
+    text: [
+      "Everything you can play right now sits in one row: the film you stopped halfway, the next episode, and the channels on now, marked LIVE.",
+      "On a TV, the picture behind the row follows your remote. On a phone, it's just the row.",
+    ],
+    shot: "/shots/home-tv.jpg",
+    alt: "Home on a TV: the next episode of Caminandes is focused in Continue Watching, and its picture fills the screen behind the row",
+  },
+  {
+    id: "shelves",
+    title: "A few shelves, then it stops",
+    text: [
+      "Below that, three shelves: series you haven't finished, your channels, and what's just been added. The rest waits in Live TV and the library, so Home stays short enough to browse with a remote.",
+    ],
+    shot: "/shots/home-shelves.jpg",
+    alt: "Home scrolled down to the shelves: Unfinished series, then Recently added",
+  },
+  {
+    id: "live",
+    title: "Live TV, with a real guide",
+    text: [
+      "Tuners, Xtream providers and M3U playlists, with XMLTV guides and catch-up where the source has it. Channels start in seconds, and everyone watching one channel shares one tuner.",
+      "With recording turned on, your recordings sit in Live TV too, one switch away from the guide.",
+    ],
+    shot: "/shots/live-tv.jpg",
+    alt: "Live TV: the channel on now, the category chips and the guide",
+  },
+  {
+    id: "screens",
+    title: "The same on every screen",
+    text: [
+      "The web app plays in any modern browser. Native apps cover iPhone, iPad, Apple TV and Google TV, with AirPlay and Chromecast.",
+      "On a phone there are three tabs, Home, Live TV and Library, and Settings is behind your picture, as on a computer.",
+    ],
+    shot: "/shots/home-phone.jpg",
+    alt: "Home on a phone, with three tabs at the bottom",
+    narrow: true,
+  },
+];
+const more = [
+  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. A film in two libraries is listed once, with its versions, resume points and favourites."],
   ["Plays without converting", "The Reeltinee engine decodes broadcast video and original files in the browser, so the server converts only what a device can't play."],
-  ["Every screen in the house", "The web app on any browser, native apps for iPhone, iPad, Apple TV and Google TV, plus AirPlay and Chromecast."],
   ["Accounts for the household", "Passwords, single sign-on, or a code typed on another device for the TV. Groups decide who sees which source."],
   ["Yours, privately", "It runs on your own machine. No analytics, no tracking, nothing sent to us. Free and open source."],
 ];
@@ -14,40 +57,35 @@ const features = [
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="copy">
-        <p class="eyebrow">Self-hosted TV</p>
         <h1>Live TV, films and series, from your own server.</h1>
-        <p class="lead">Reeltinee brings the channels and libraries you already have into one guide and one player, on every screen in the house.</p>
+        <p class="lead">Reeltinee is self-hosted TV. It brings the channels and libraries you already have into one guide and one player, on every screen in the house.</p>
         <p class="cta">
           <a class="button" href="/download/">Download</a>
           <a class="button ghost" href="/self-host/">Run a server</a>
         </p>
-        <p class="tagline">Every day's a matinee.</p>
       </div>
       <figure class="shot">
-        <img src="/generated/screenshots/home.jpg" alt="Reeltinee's home page: continue watching, and rows of films and series" width="1600" height="1000" fetchpriority="high">
+        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: the last thing you watched up top, then Continue Watching with films, episodes and live channels" width="1440" height="900" fetchpriority="high">
       </figure>
     </div>
   </section>
 
-  <section class="wrap features" aria-labelledby="f">
-    <h2 id="f" class="sr">What it does</h2>
-    <ul>
-      {features.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
-    </ul>
-  </section>
-
-  <section class="wrap gallery" aria-labelledby="g">
-    <h2 id="g">A guide made for browsing</h2>
-    <div class="grid">
-      <img src="/generated/screenshots/guide.jpg" alt="The live TV guide" loading="lazy" width="1600" height="1000">
-      <img src="/generated/screenshots/detail-movie.jpg" alt="A film's page with ratings and versions" loading="lazy" width="1600" height="1000">
-      <img src="/generated/screenshots/player-menu.jpg" alt="The player and its settings menu" loading="lazy" width="1600" height="1000">
-      <div class="phones">
-        <img src="/generated/screenshots/home-phone.jpg" alt="Home on a phone" loading="lazy">
-        <img src="/generated/screenshots/player-phone.jpg" alt="The player on a phone" loading="lazy">
+  {sections.map((s, i) => (
+    <section class={"wrap feature" + (i % 2 ? " flip" : "") + (s.narrow ? " narrow" : "")} id={s.id}>
+      <div class="text">
+        <h2>{s.title}</h2>
+        {s.text.map((t) => <p>{t}</p>)}
       </div>
-    </div>
-    <p class="muted small">Screenshots use an invented catalogue.</p>
+      <img src={s.shot} alt={s.alt} loading="lazy" decoding="async">
+    </section>
+  ))}
+
+  <section class="wrap more" aria-labelledby="more">
+    <h2 id="more">And underneath</h2>
+    <dl>
+      {more.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
+    </dl>
+    <p class="muted small">Screenshots come from a demo server with an invented catalogue.</p>
   </section>
 
   <section class="wrap note">
@@ -57,24 +95,28 @@ const features = [
   </section>
 </Base>
 <style>
-  .hero { padding: 3.5rem 0 3rem; background:
-    radial-gradient(1200px 500px at 85% -10%, color-mix(in srgb, var(--action) 22%, transparent), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: center; }
-  .lead { font-size: 1.2rem; color: var(--muted); max-width: 34ch; }
-  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.6rem 0; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: center; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 36ch; }
+  .cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.6rem 0 0; }
   .shot { margin: 0; }
-  .shot img, .grid img { border-radius: 12px; box-shadow: 0 24px 60px var(--shadow); border: 1px solid var(--rule); display: block; }
-  .features ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .features li { background: var(--surface); border-radius: 12px; padding: 1.2rem 1.4rem; border: 1px solid var(--rule); }
-  .features h3 { margin: 0 0 .3em; color: var(--accent); }
-  .features p { margin: 0; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; }
+  img { border-radius: 12px; display: block; box-shadow: 0 18px 40px -12px var(--shadow); }
+  .feature { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; padding: 3rem 0; border-top: 1px solid var(--rule); }
+  .feature.flip .text { order: 2; }
+  .feature.narrow { grid-template-columns: 1.4fr 1fr; }
+  .feature.narrow img { max-width: 320px; justify-self: center; }
+  .feature h2 { margin-top: 0; }
+  .feature p { color: var(--muted); max-width: 46ch; }
+  .more { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .more dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 3rem; margin: 1.5rem 0; }
+  .more dt { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 1.35rem; color: var(--accent); }
+  .more dd { margin: .2rem 0 0; color: var(--muted); max-width: 46ch; }
   .small { font-size: .9rem; }
-  .note > * { max-width: 760px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .note { border-top: 1px solid var(--rule); margin-top: 2rem; }
+  .note > * { max-width: 37rem; }
   @media (max-width: 860px) {
-    .hero-grid, .grid { grid-template-columns: 1fr; }
-    .features ul { grid-template-columns: 1fr; }
+    .hero-grid, .feature, .feature.narrow { grid-template-columns: 1fr; gap: 1.5rem; }
+    .feature.flip .text { order: 0; }
+    .more dl { grid-template-columns: 1fr; }
   }
 </style>
