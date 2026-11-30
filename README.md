@@ -35,7 +35,8 @@ favicon come from `icons/ios-mid-century{,-small}.png`.
 invented catalogue) as its `screenshots` account: `home-desktop` (Home at 1440),
 `home-shelves` (the same page scrolled to the shelves), `home-tv` (1920, keyboard
 focus on the Continue Watching row, the backdrop following it), `home-phone`
-(390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch). Retake them when the UI changes.
+(390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch). Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` writes the PNGs
+(the TV shot focuses a next-episode card), then convert each to JPEG.
 
 ## Settings
 
