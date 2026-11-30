@@ -13,7 +13,7 @@ const sections = [
       "On a TV, the picture behind the row follows your remote. On a phone, it's just the row.",
     ],
     shot: "/shots/home-tv.jpg",
-    alt: "Home on a TV: the Continue Watching row, with the focused card's picture filling the screen behind it",
+    alt: "Home on a TV: the next episode of Caminandes is focused in Continue Watching, and its picture fills the screen behind the row",
   },
   {
     id: "shelves",
@@ -22,17 +22,17 @@ const sections = [
       "Below that, three shelves: series you haven't finished, your channels, and what's just been added. The rest waits in Live TV and the library, so Home stays short enough to browse with a remote.",
     ],
     shot: "/shots/home-shelves.jpg",
-    alt: "Home's shelves: Unfinished series, Your channels and Recently added",
+    alt: "Home scrolled down to the shelves: Unfinished series, then Recently added",
   },
   {
     id: "live",
     title: "Live TV, with a real guide",
     text: [
       "Tuners, Xtream providers and M3U playlists, with XMLTV guides and catch-up where the source has it. Channels start in seconds, and everyone watching one channel shares one tuner.",
-      "Your recordings live in Live TV too, one switch away from the guide.",
+      "With recording turned on, your recordings sit in Live TV too, one switch away from the guide.",
     ],
     shot: "/shots/live-tv.jpg",
-    alt: "The live TV guide, with the Guide and Recordings switch beside the title",
+    alt: "Live TV: the channel on now, the category chips and the guide",
   },
   {
     id: "screens",
@@ -65,7 +65,7 @@ const more = [
         </p>
       </div>
       <figure class="shot">
-        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: Continue Watching with films, episodes and live channels, then the shelves" width="1600" height="1000" fetchpriority="high">
+        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: the last thing you watched up top, then Continue Watching with films, episodes and live channels" width="1440" height="900" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -76,7 +76,7 @@ const more = [
         <h2>{s.title}</h2>
         {s.text.map((t) => <p>{t}</p>)}
       </div>
-      <img src={s.shot} alt={s.alt} loading="lazy">
+      <img src={s.shot} alt={s.alt} loading="lazy" decoding="async">
     </section>
   ))}
 
