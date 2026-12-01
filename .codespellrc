@@ -1,0 +1,8 @@
+# codespell over the site's own text (README, src/): the default dictionaries
+# plus British-to-American, because Reeltinee writes American English. The
+# synced pages come from the reeltinee and reeltinee-ios repositories, which
+# check their own Markdown.
+[codespell]
+builtin = clear,rare,en-GB_to_en-US
+ignore-regex = `[^`\n]*`|https?://\S+
+skip = ./node_modules,./dist,./public,./package-lock.json,./.git

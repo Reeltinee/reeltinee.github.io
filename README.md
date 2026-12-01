@@ -32,7 +32,7 @@ favicon come from `icons/ios-mid-century{,-small}.png`.
 ## Screenshots
 
 `public/shots/` holds the site's own screenshots, taken on the demo server (an
-invented catalogue) as its `screenshots` account: `home-desktop` (Home at 1440),
+invented catalog) as its `screenshots` account: `home-desktop` (Home at 1440),
 `home-shelves` (the same page scrolled to the shelves), `home-tv` (1920, keyboard
 focus on the Continue Watching row, the backdrop following it), `home-phone`
 (390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch). Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` writes the PNGs
@@ -53,9 +53,9 @@ npm run dev
 npm run build && node scripts/check-site.mjs
 ```
 
-Colours follow the visitor's system setting: Mid-Century Modern when dark,
+Colors follow the visitor's system setting: Mid-Century Modern when dark,
 Paper when light. Both come from the brand tokens.
 
 ## License
 
-Apache-2.0. The Reeltinee name and logo are the project's brand, not covered by the licence.
+Apache-2.0. The Reeltinee name and logo are the project's brand, not covered by the license.

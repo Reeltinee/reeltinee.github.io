@@ -1,0 +1,17 @@
+name: Spelling
+
+# Typos and British spellings in the site's own text (.codespellrc).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  codespell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run codespell README.md src scripts

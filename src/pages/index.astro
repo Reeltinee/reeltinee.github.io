@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { GH } from "../lib";
 
 // Screenshots live in public/shots/, taken on the demo server with an invented
-// catalogue (README, "Screenshots").
+// catalog (README, "Screenshots").
 const sections = [
   {
     id: "continue",
@@ -47,7 +47,7 @@ const sections = [
   },
 ];
 const more = [
-  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. A film in two libraries is listed once, with its versions, resume points and favourites."],
+  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. A film in two libraries is listed once, with its versions, resume points and favorites."],
   ["Plays without converting", "The Reeltinee engine decodes broadcast video and original files in the browser, so the server converts only what a device can't play."],
   ["Accounts for the household", "Passwords, single sign-on, or a code typed on another device for the TV. Groups decide who sees which source."],
   ["Yours, privately", "It runs on your own machine. No analytics, no tracking, nothing sent to us. Free and open source."],
@@ -85,7 +85,7 @@ const more = [
     <dl>
       {more.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
     </dl>
-    <p class="muted small">Screenshots come from a demo server with an invented catalogue.</p>
+    <p class="muted small">Screenshots come from a demo server with an invented catalog.</p>
   </section>
 
   <section class="wrap note">
