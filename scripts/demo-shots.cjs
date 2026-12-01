@@ -30,7 +30,7 @@ const password = fs.readFileSync('/run/reeltinee-demo/screenshots_password', 'ut
   await page.evaluate(() => {
     const h = [...document.querySelectorAll('h2, h3')].find(e => /Unfinished series/i.test(e.textContent));
     if (h) h.scrollIntoView({ block: 'start' });
-    window.scrollBy(0, -40);
+    window.scrollBy(0, -96); // below the sticky header
   });
   await page.mouse.move(5, 450);
   await settle(page, 2500);
