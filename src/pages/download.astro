@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import { releases, GH } from "../lib";
+const TESTFLIGHT = "https://testflight.apple.com/join/jB6ynhxJ";
 const s = releases.server, a = releases.apple, d = releases.android;
 const apk = d?.assets.find((x) => x.name.endsWith(".apk"));
-const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
 ---
-<Base title="Download" description="Get the Reeltinee server and the apps for iPhone, iPad, Apple TV and Google TV.">
+<Base title="Download" description="Get the Reeltinee server and the apps for iPhone, iPad, Apple TV, Google TV and Android phones.">
   <div class="prose">
     <h1>Download</h1>
     <p class="muted">Every app needs a Reeltinee server: your own, or one whose operator has invited you. Reeltinee includes no content.</p>
@@ -20,15 +21,15 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-GB", {
     <section class="dl">
       <h2>iPhone, iPad and Apple TV</h2>
       <p>One app for all three, playing with the device's own decoders. AirPlay and Google Cast included.</p>
-      <p><strong>Coming to the App Store.</strong> Until then, you can build it from source.</p>
-      <p><a class="button ghost" href={`${GH}/reeltinee-ios`}>Source on GitHub</a>{a && <> <a class="button ghost" href={a.url}>{a.tag} release notes</a></>}</p>
+      <p><strong>Public beta on TestFlight</strong>, on the way to the App Store. One invitation covers all three; install Apple's TestFlight app first.</p>
+      <p><a class="button" href={TESTFLIGHT}>Join the TestFlight beta</a> <a class="button ghost" href={`${GH}/reeltinee-ios`}>Source on GitHub</a>{a && <> <a class="button ghost" href={a.url}>{a.tag} release notes</a></>}</p>
     </section>
 
     <section class="dl">
-      <h2>Google TV and Android TV</h2>
-      <p>Made for a remote: a full live TV guide, your films and shows, and Continue watching on Google TV's home screen. Early build, not yet tested on real hardware.</p>
+      <h2>Google TV, Android TV and Android phones</h2>
+      <p>One app for TVs and phones: made for a remote on a TV, with a full live TV guide and Continue watching on Google TV's home screen, and a touch layout on phones and tablets. Early build, not yet tested on much real TV hardware.</p>
       {apk
-        ? <p><a class="button" href={apk.url}>Download {d!.tag} (APK)</a> <a class="button ghost" href={d!.url}>Release notes</a></p>
+        ? <p><a class="button" href={apk.url}>Download {d!.tag} (APK)</a> <a class="button ghost" href={d!.url}>Release notes</a> <a class="button ghost" href={`${GH}/reeltinee-android#installing`}>How to install</a></p>
         : <p><strong>A signed APK to sideload is coming.</strong> Until then, you can build it from source.</p>}
       <p><a class="button ghost" href={`${GH}/reeltinee-android`}>Source on GitHub</a></p>
     </section>
