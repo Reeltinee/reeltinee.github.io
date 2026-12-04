@@ -16,6 +16,15 @@ for (const p of pages) {
     const f = href.endsWith("/") ? join(dist, href, "index.html") : join(dist, href);
     if (!existsSync(f)) fail.push(`/${p}: broken link ${href}`);
   }
+  // In-page anchors ("On this page") must land on a heading.
+  for (const [, id] of h.matchAll(/href="#([^"]+)"/g)) {
+    if (!h.includes(`id="${id}"`)) fail.push(`/${p}: no element for #${id}`);
+  }
+  // A word glued to a link ("on<a ...>GitHub"): Astro drops the line break
+  // between text and a tag on the next line.
+  for (const [m] of h.matchAll(/[A-Za-z0-9]<a [^>]*>[^<]*<\/a>|<\/a>[A-Za-z0-9]/g)) {
+    fail.push(`/${p}: text runs into a link: ${m.slice(0, 80)}`);
+  }
   for (const [, src] of h.matchAll(/src="(\/[^"]*)"/g)) {
     if (!existsSync(join(dist, src))) fail.push(`/${p}: missing image ${src}`);
   }
