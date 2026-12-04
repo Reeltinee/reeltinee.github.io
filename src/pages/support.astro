@@ -1,10 +1,9 @@
 ---
 import Prose from "../layouts/Prose.astro";
-import { synced } from "../lib";
+import { synced, toc } from "../lib";
 ---
-<Prose title="Support" description="Getting started with Reeltinee, common questions and how to get help.">
+<Prose title="Support" description="Getting started with Reeltinee, common questions and how to get help." toc={[...toc("support.md"), { id: "running-a-server", text: "Running a server" }]}>
   <Fragment set:html={synced("support.md")} />
-  <h2>Running a server</h2>
-  <p>Setting up or running a Reeltinee server: see <a href="/self-host/">Self-host</a>, and report problems on
-  <a href="https://github.com/reeltinee/reeltinee/issues">GitHub</a>. We can't help find channels, playlists or other sources.</p>
+  <h2 id="running-a-server">Running a server</h2>
+  <p>Setting up or running a Reeltinee server: see <a href="/self-host/">Self-host</a>, and report problems on <a href="https://github.com/reeltinee/reeltinee/issues">GitHub</a>. We can't help find channels, playlists or other sources.</p>
 </Prose>

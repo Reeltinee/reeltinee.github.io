@@ -1,7 +1,7 @@
 ---
 import Prose from "../layouts/Prose.astro";
-import { synced } from "../lib";
+import { synced, toc } from "../lib";
 ---
-<Prose title="Privacy policy" description="Reeltinee's privacy policy: the developer receives nothing.">
+<Prose title="Privacy policy" description="Reeltinee's privacy policy: the developer receives nothing." toc={toc("privacy.md")}>
   <Fragment set:html={synced("privacy.md")} />
 </Prose>

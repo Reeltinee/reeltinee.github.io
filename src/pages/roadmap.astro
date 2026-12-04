@@ -1,7 +1,7 @@
 ---
 import Prose from "../layouts/Prose.astro";
-import { synced } from "../lib";
+import { synced, toc } from "../lib";
 ---
-<Prose title="Roadmap" description="What's planned for Reeltinee.">
+<Prose title="Roadmap" description="What's planned for Reeltinee." toc={toc("roadmap.md")}>
   <Fragment set:html={synced("roadmap.md")} />
 </Prose>

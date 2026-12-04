@@ -1,7 +1,5 @@
 ---
-import "@fontsource/dm-sans/400.css";
-import "@fontsource/dm-sans/500.css";
-import "@fontsource/dm-sans/700.css";
+import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "../styles/site.css";
@@ -48,7 +46,7 @@ const canonical = new URL(path, Astro.site);
       <a class="brand" href="/" aria-label="Reeltinee home"><picture><source srcset="/brand/wordmark-light.svg" media="(prefers-color-scheme: light)"><img src="/brand/wordmark-dark.svg" alt="Reeltinee" width="123" height="40"></picture></a>
       <nav class="main" aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}
-        <a href={GH}>GitHub</a>
+        <a class="gh" href={GH}>GitHub</a>
       </nav>
     </div>
   </header>

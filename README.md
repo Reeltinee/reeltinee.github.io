@@ -53,6 +53,15 @@ npm run dev
 npm run build && node scripts/check-site.mjs
 ```
 
+`check-site.mjs` also fails on an in-page link with no matching heading and on a
+word glued to a link (`on<a ...>`): Astro drops the line break between text and a
+tag that starts the next line, so keep a link on the same line as the word before it.
+
+Synced Markdown goes through `src/lib.ts`: headings get anchors, tables get a
+scrolling frame and their column names (on a phone each row shows as a stack of
+labeled values), and code blocks can be scrolled with the keyboard. Text pages
+with three or more sections list them in an "On this page" rail on wide screens.
+
 Colors follow the visitor's system setting: Mid-Century Modern when dark,
 Paper when light. Both come from the brand tokens.
 
