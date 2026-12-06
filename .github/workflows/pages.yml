@@ -42,7 +42,7 @@ jobs:
       - run: node scripts/app-links.mjs
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      - run: node --test scripts/
+      - run: node --test scripts/*.test.mjs
       - run: node scripts/check-site.mjs
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
