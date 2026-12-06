@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+// A TV's sign-in QR code links here (reeltinee.app/pair#s=<server>&c=<code>).
+// With the Reeltinee app installed the phone opens the app instead (Universal
+// Links and Android App Links: public/.well-known). Without it, this page
+// sends the viewer on to their own server's approval page. The server and code
+// stay in the fragment, which browsers never send to this site.
+---
+<Base title="Approve a TV" description="Approve a TV's sign-in on your Reeltinee server." noindex>
+  <meta name="referrer" content="no-referrer" slot="head" />
+  <div class="wrap prose pair">
+    <h1>Approve sign-in on your TV</h1>
+    <div id="pair-ok" hidden>
+      <p class="lead">Your TV is waiting on <strong id="pair-host"></strong> with the code <strong id="pair-code"></strong>.</p>
+      <p>Continue to approve it in your browser. You may need to sign in to Reeltinee there first.</p>
+      <div class="actions">
+        <a class="button" id="pair-go" href="#">Continue to your server</a>
+      </div>
+      <p>With the Reeltinee app on this phone, scanning the TV's code with the camera opens the app instead. <a href="/download/">Get the app</a>.</p>
+    </div>
+    <div id="pair-bad">
+      <p class="lead">This sign-in link is incomplete.</p>
+      <p>On the TV, open sign-in again and scan the new code with your phone's camera. Or go to your Reeltinee server's <code>/pair</code> page on any signed-in device and enter the code shown on the TV.</p>
+    </div>
+  </div>
+</Base>
+<script>
+  import { readPairLink } from "../pair-link.js";
+  const link = readPairLink(location.hash, location.search);
+  if (link) {
+    document.getElementById("pair-host")!.textContent = link.host;
+    document.getElementById("pair-code")!.textContent = link.code;
+    const go = document.getElementById("pair-go") as HTMLAnchorElement;
+    go.href = link.approveURL;
+    go.textContent = `Continue to ${link.host}`;
+    document.getElementById("pair-ok")!.hidden = false;
+    document.getElementById("pair-bad")!.hidden = true;
+  }
+</script>

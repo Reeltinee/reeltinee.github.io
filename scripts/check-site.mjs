@@ -29,6 +29,19 @@ for (const p of pages) {
     if (!existsSync(join(dist, src))) fail.push(`/${p}: missing image ${src}`);
   }
 }
+// The TV sign-in QR code's page and the app-link files (src/pair-link.js).
+if (!existsSync(join(dist, "pair", "index.html"))) fail.push("missing /pair/");
+else if (!/noindex/.test(html("pair/"))) fail.push("/pair/ must not be indexed");
+try {
+  const al = JSON.parse(readFileSync(join(dist, ".well-known", "assetlinks.json"), "utf8"));
+  const t = al[0]?.target;
+  if (t?.package_name !== "io.github.reeltinee.app" || !/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(t?.sha256_cert_fingerprints?.[0] ?? "")) fail.push("assetlinks.json: wrong package or fingerprint");
+} catch (e) { fail.push(`assetlinks.json: ${e.message}`); }
+const aasaPath = join(dist, ".well-known", "apple-app-site-association");
+if (existsSync(aasaPath)) {
+  const d = JSON.parse(readFileSync(aasaPath, "utf8")).applinks?.details?.[0];
+  if (!/^[A-Z0-9]{10}\.io\.github\.reeltinee\.app$/.test(d?.appIDs?.[0] ?? "") || !d.components.some((c) => c["/"] === "/pair")) fail.push("apple-app-site-association: wrong app ID or paths");
+}
 if (!/What the developer receives/.test(html("privacy/"))) fail.push("privacy policy text missing");
 if (!/Getting started/.test(html("support/"))) fail.push("support text missing");
 
