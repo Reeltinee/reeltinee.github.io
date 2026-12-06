@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const team = (process.env.APPLE_TEAM_ID || "").trim();
 const required = process.env.APP_LINKS_REQUIRED === "1";
 if (!/^[A-Z0-9]{10}$/.test(team)) {
-  const msg = "app-links: APPLE_TEAM_ID is not set to a 10-character team ID; no apple-app-site-association written";
+  const msg = "app-links: the APPLE_TEAM_ID secret is missing or is not 10 uppercase letters and digits (the Apple Developer team ID); no apple-app-site-association written";
   if (required) { console.error(msg); process.exit(1); }
   console.warn(msg);
   process.exit(0);

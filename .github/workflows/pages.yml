@@ -42,6 +42,9 @@ jobs:
       - run: node scripts/app-links.mjs
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          # A deploy without the Universal Links file would break the iPhone app's TV
+          # sign-in links; a pull request build may go without it.
+          APP_LINKS_REQUIRED: ${{ github.event_name != 'pull_request' && '1' || '' }}
       - run: node --test scripts/*.test.mjs
       - run: node scripts/check-site.mjs
       - if: github.event_name != 'pull_request'
