@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.reeltinee.app",
+      "sha256_cert_fingerprints": [
+        "51:C9:26:C3:B8:FF:4D:10:3B:A3:BC:71:D6:55:E8:D5:DC:DF:0B:11:5D:6C:65:B4:00:4E:43:A3:3C:27:C0:37"
+      ]
+    }
+  }
+]

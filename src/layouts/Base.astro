@@ -5,9 +5,10 @@ import "@fontsource/barlow-condensed/700.css";
 import "../styles/site.css";
 import { GH } from "../lib";
 
-interface Props { title?: string; description?: string; }
+interface Props { title?: string; description?: string; noindex?: boolean; }
 const {
   title,
+  noindex = false,
   description = "Reeltinee is a self-hosted TV server and apps for iPhone, iPad, Apple TV and Google TV: live TV with a guide, your films and series, from your own server.",
 } = Astro.props;
 const full = title ? `${title} · Reeltinee` : "Reeltinee: every day's a matinee";
@@ -28,6 +29,7 @@ const canonical = new URL(path, Astro.site);
   <title>{full}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
   <link rel="icon" type="image/png" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/brand/app-mid-century-180.png">
   <meta property="og:title" content={full}>
@@ -38,6 +40,7 @@ const canonical = new URL(path, Astro.site);
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#102B2D" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F7E9DB" media="(prefers-color-scheme: light)">
+  <slot name="head" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
