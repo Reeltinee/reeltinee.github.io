@@ -3,7 +3,7 @@ import Prose from "../layouts/Prose.astro";
 import { synced, toc, releases, GH } from "../lib";
 const v = releases.server?.tag;
 ---
-<Prose title="Self-host Reeltinee" description="Run your own Reeltinee server with Docker." lead={`A Reeltinee server runs in Docker on a Linux machine.${v ? ` The current release is ${v}.` : ""} The full guide is the server's README on GitHub; this page is its setup part.`} toc={[...toc("selfhost.md"), { id: "your-sources-and-the-law", text: "Your sources and the law" }, ...toc("law.md")]}>
+<Prose title="Self-host Reeltinee" description="Run your own Reeltinee server with Docker." lead={`A Reeltinee server runs in Docker on a Linux machine.${v ? ` The current release is ${v}.` : ""} This page is the setup part of the server's README. The full README is on GitHub.`} toc={[...toc("selfhost.md"), { id: "your-sources-and-the-law", text: "Your sources and the law" }, ...toc("law.md")]}>
   <div class="actions"><a class="button ghost" href={`${GH}/reeltinee#readme`}>Full guide on GitHub</a></div>
   <Fragment set:html={synced("selfhost.md")} />
   <h2 id="your-sources-and-the-law">Your sources and the law</h2>

@@ -9,11 +9,11 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
 <Base title="Download" description="Get the Reeltinee server and the apps for iPhone, iPad, Apple TV, Google TV and Android phones.">
   <div class="wrap prose">
     <h1>Download</h1>
-    <p class="lead">Every app needs a Reeltinee server: your own, or one whose operator has invited you. Reeltinee includes no content.</p>
+    <p class="lead">Every app connects to a Reeltinee server, either your own or one someone has invited you to. Reeltinee doesn't include any content.</p>
 
     <section class="dl">
       <h2>Server</h2>
-      <p>For a Linux machine with Docker (x86&#8209;64).{s && <> Latest release: <a href={s.url}>{s.tag}</a>, {date(s.date)}.</>}</p>
+      <p>Runs in Docker on a Linux machine (x86&#8209;64).{s && <> Latest release: <a href={s.url}>{s.tag}</a>, {date(s.date)}.</>}</p>
       <pre><code>docker pull ghcr.io/reeltinee/reeltinee:{s ? s.tag.replace(/^v/, "") : "latest"}</code></pre>
       <div class="actions">
         <a class="button" href="/self-host/">Set it up</a>
@@ -23,8 +23,8 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
 
     <section class="dl">
       <h2>iPhone, iPad and Apple TV</h2>
-      <p>One app for all three, playing with the device's own decoders. AirPlay and Google Cast included.</p>
-      <p><strong>Public beta on TestFlight</strong>, on the way to the App Store. One invitation covers all three; install Apple's TestFlight app first.</p>
+      <p>One app works on all three. It plays video with the device's own hardware and supports AirPlay and Google Cast.</p>
+      <p>For now it's a <strong>public beta on TestFlight</strong>, ahead of the App Store. Install Apple's TestFlight app first. One invite works on all three devices.</p>
       <div class="actions">
         <a class="button" href={TESTFLIGHT}>Join the TestFlight beta</a>
         <span class="more-links">{a && <a href={a.url}>{a.tag} release notes</a>}<a href={`${GH}/reeltinee-ios`}>Source on GitHub</a></span>
@@ -33,7 +33,7 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
 
     <section class="dl">
       <h2>Google TV, Android TV and Android phones</h2>
-      <p>One app for TVs and phones: made for a remote on a TV, with a full live TV guide and Continue watching on Google TV's home screen, and a touch layout on phones and tablets. Early build, not yet tested on much real TV hardware.</p>
+      <p>One app for TVs and phones. On a TV it's built for the remote, with the full live TV guide, and your Continue Watching row appears on the Google TV home screen. Phones and tablets get a touch layout. It's still early and hasn't been tested on many real TVs yet.</p>
       {!apk && <p><strong>A signed APK to sideload is coming.</strong> Until then, you can build it from source.</p>}
       <div class="actions">
         {apk && <a class="button" href={apk.url}>Download {d!.tag} (APK)</a>}
@@ -47,7 +47,7 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
 
     <section class="dl">
       <h2>Any browser</h2>
-      <p>The server's own web app plays in any modern browser on a computer, phone or TV, and installs to a phone's home screen. Nothing to download.</p>
+      <p>The server comes with a web app that works in any modern browser on a computer, phone or TV. On a phone you can add it to your home screen. There's nothing to install.</p>
     </section>
   </div>
 </Base>

@@ -28,9 +28,14 @@ const password = fs.readFileSync('/run/reeltinee-demo/screenshots_password', 'ut
   await page.goto(BASE + '/'); await settle(page, 5000);
   await page.screenshot({ path: `${out}/home-desktop.png` });
   await page.evaluate(() => {
-    const h = [...document.querySelectorAll('h2, h3')].find(e => /Unfinished series/i.test(e.textContent));
-    if (h) h.scrollIntoView({ block: 'start' });
-    window.scrollBy(0, -96); // below the sticky header
+    const h = [...document.querySelectorAll('h2, h3')].find(e => /Your channels/i.test(e.textContent));
+    if (!h) return;
+    // Home scrolls inside a container, not the window. Scroll instantly (the page
+    // scrolls smoothly otherwise), then back 110px so the sticky header clears the heading.
+    h.scrollIntoView({ block: 'start', behavior: 'instant' });
+    let el = h.parentElement;
+    while (el && !(el.scrollHeight > el.clientHeight && /auto|scroll/.test(getComputedStyle(el).overflowY))) el = el.parentElement;
+    (el || document.scrollingElement).scrollBy({ top: -110, behavior: 'instant' });
   });
   await page.mouse.move(5, 450);
   await settle(page, 2500);
