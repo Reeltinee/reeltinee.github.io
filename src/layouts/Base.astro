@@ -9,7 +9,7 @@ interface Props { title?: string; description?: string; noindex?: boolean; }
 const {
   title,
   noindex = false,
-  description = "Reeltinee is a self-hosted TV server and apps for iPhone, iPad, Apple TV and Google TV: live TV with a guide, your films and series, from your own server.",
+  description = "Reeltinee is a TV server you run yourself, with apps for iPhone, iPad, Apple TV and Google TV. Watch live TV with a guide, plus your own films and series.",
 } = Astro.props;
 const full = title ? `${title} · Reeltinee` : "Reeltinee: every day's a matinee";
 const path = Astro.url.pathname;

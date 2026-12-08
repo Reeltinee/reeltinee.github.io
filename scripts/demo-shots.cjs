@@ -28,9 +28,9 @@ const password = fs.readFileSync('/run/reeltinee-demo/screenshots_password', 'ut
   await page.goto(BASE + '/'); await settle(page, 5000);
   await page.screenshot({ path: `${out}/home-desktop.png` });
   await page.evaluate(() => {
-    const h = [...document.querySelectorAll('h2, h3')].find(e => /Unfinished series/i.test(e.textContent));
+    const h = [...document.querySelectorAll('h2, h3')].find(e => /Your channels/i.test(e.textContent));
     if (h) h.scrollIntoView({ block: 'start' });
-    window.scrollBy(0, -96); // below the sticky header
+    window.scrollBy(0, -110); // below the sticky header
   });
   await page.mouse.move(5, 450);
   await settle(page, 2500);

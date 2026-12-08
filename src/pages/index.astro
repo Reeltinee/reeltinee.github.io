@@ -7,51 +7,52 @@ import { GH } from "../lib";
 const sections = [
   {
     id: "continue",
-    title: "Continue Watching",
+    title: "Pick up where you left off",
     text: [
-      "Everything you can play right now sits in one row: the film you stopped halfway, the next episode, and the channels on now, marked LIVE.",
-      "On a TV, the picture behind the row follows your remote. On a phone, it's just the row.",
+      "Home opens on what you were watching. Films you stopped partway, the next episode of a series, and channels on right now (marked LIVE) share one row.",
+      "On a TV, the background changes to match the card you're on.",
     ],
     shot: "/shots/home-tv.jpg", w: 1600, h: 900,
-    alt: "Home on a TV: the next episode of Caminandes is focused in Continue Watching, and its picture fills the screen behind the row",
+    alt: "Home on a TV: the next episode of Caminandes is selected in Continue Watching, and its picture fills the screen behind the row",
   },
   {
     id: "shelves",
-    title: "Shelves picked for you",
+    title: "Rows you can rearrange",
     text: [
-      "Below that: series you haven't finished, then the best rated ones to start; your channels; your favorites; the top rated titles you haven't seen; new films; and new episodes.",
-      "Everything else waits in Live TV and the library, so Home stays easy to browse with a remote.",
+      "Below that are series you haven't finished, your channels, new films and new episodes. Favorites and top-rated titles you haven't seen show up once there's something to show.",
+      "You can move any row up or down, or hide it, in Settings.",
     ],
     shot: "/shots/home-shelves.jpg", w: 1440, h: 900,
-    alt: "Home scrolled down to the shelves: Unfinished series, then Your channels and New films",
+    alt: "Home scrolled down to the Your channels row, with what's on each channel now, and the New films row below it",
   },
   {
     id: "live",
-    title: "Live TV, with a real guide",
+    title: "Live TV with a real guide",
     text: [
-      "Tuners, Xtream providers and M3U playlists, with XMLTV guides and catch-up where the source has it. Channels start in seconds, and everyone watching one channel shares one tuner.",
-      "With recording turned on, your recordings sit in Live TV too, one switch away from the guide.",
+      "Add a TV tuner, an Xtream provider or an M3U playlist, plus XMLTV guide data. Catch-up works where your provider offers it. Channels start in a few seconds, and two people watching the same channel share one tuner.",
+      "Turn on recording to record a show or a whole series. Your recordings are in Live TV, next to the guide.",
     ],
     shot: "/shots/live-tv.jpg", w: 1440, h: 900,
-    alt: "Live TV: the channel on now, the category chips and the guide",
+    alt: "Live TV: the program on now at the top, category filters, and a grid guide with seven channels",
   },
   {
     id: "screens",
-    title: "The same on every screen",
+    title: "On your TV, phone and computer",
     text: [
-      "The web app plays in any modern browser. Native apps cover iPhone, iPad, Apple TV and Google TV, with AirPlay and Chromecast.",
-      "On a phone there are three tabs, Home, Live TV and Library, and Settings is behind your picture, as on a computer.",
+      "The web app works in any modern browser. There are apps for iPhone, iPad, Apple TV, Google TV and Android phones. The iPhone and iPad app can cast with AirPlay or Chromecast.",
+      "On a phone, Home, Live TV and Library are tabs at the bottom. Settings is under your profile picture.",
     ],
     shot: "/shots/home-phone.jpg", w: 640, h: 1385,
-    alt: "Home on a phone, with three tabs at the bottom",
+    alt: "Home on a phone, with Home, Live TV and Library tabs at the bottom",
     narrow: true,
   },
 ];
 const more = [
-  ["Your libraries, together", "Jellyfin, Emby and Plex in one place. A film in two libraries is listed once, with its versions, resume points and favorites."],
-  ["Plays without converting", "The Reeltinee engine decodes broadcast video and original files in the browser, so the server converts only what a device can't play."],
-  ["Accounts for the household", "Passwords, single sign-on, or a code typed on another device for the TV. Groups decide who sees which source."],
-  ["Yours, privately", "It runs on your own machine. No analytics, no tracking, nothing sent to us. Free and open source."],
+  ["Jellyfin, Emby and Plex in one place", "Connect any mix of them. A film that's in two libraries shows up once, with both versions. Where you stopped and your favorites carry over."],
+  ["Less transcoding", "Reeltinee's own player decodes broadcast TV and most original files right in the browser. The server only converts what a device can't play."],
+  ["An account for everyone at home", "Sign in with a password or single sign-on. On a TV, scan a code with your phone instead of typing. Groups decide who sees which source, and a kids group can be limited by age rating."],
+  ["Subtitles that fit", "Shift subtitle timing in the web player. For Jellyfin titles, search for subtitles and download them without leaving the player."],
+  ["Private by design", "It runs on your hardware. There's no analytics or tracking, and nothing is sent to us. It's free and open source."],
 ];
 ---
 <Base>
@@ -59,14 +60,14 @@ const more = [
     <div class="wrap hero-grid">
       <div class="copy">
         <h1>Live TV, films and series, from your own server.</h1>
-        <p class="lead">Reeltinee is self-hosted TV. It brings the channels and libraries you already have into one guide and one player, on every screen in the house.</p>
+        <p class="lead">Reeltinee runs on a computer you own. It puts your TV channels and your Jellyfin, Emby or Plex libraries in one app with a guide, on every TV, phone and computer in the house.</p>
         <div class="actions cta">
           <a class="button" href="/download/">Download</a>
           <a class="button ghost" href="/self-host/">Run a server</a>
         </div>
       </div>
       <figure class="shot">
-        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: the last thing you watched up top, then Continue Watching with films, episodes and live channels" width="1440" height="900" fetchpriority="high">
+        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: the film you were watching at the top, then Continue Watching with films, an episode and live channels" width="1440" height="900" fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -82,16 +83,16 @@ const more = [
   ))}
 
   <section class="wrap more" aria-labelledby="more">
-    <h2 id="more">And underneath</h2>
+    <h2 id="more">Also included</h2>
     <dl>
       {more.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
     </dl>
-    <p class="muted small">Screenshots come from a demo server with an invented catalog.</p>
+    <p class="muted small">The screenshots come from our demo server, which plays open-licensed films and public-domain classics.</p>
   </section>
 
   <section class="wrap note">
     <h2>Bring your own sources</h2>
-    <p>Reeltinee includes no channels, films or playlists, and doesn't find them for you. It plays what you already have: your tuner, your subscriptions, your libraries. <a href="/self-host/#your-sources-and-the-law">Your sources and the law</a>.</p>
+    <p>Reeltinee doesn't come with any channels, films or playlists, and it won't find them for you. It plays what you already have: your tuner, your subscriptions and your libraries. <a href="/self-host/#your-sources-and-the-law">Your sources and the law</a>.</p>
     <div class="actions"><a class="button ghost" href={GH}>Source code on GitHub</a></div>
   </section>
 </Base>
