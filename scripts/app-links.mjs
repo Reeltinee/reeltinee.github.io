@@ -1,5 +1,5 @@
 // Writes dist/.well-known/apple-app-site-association, the iOS app's Universal
-// Links file for the TV sign-in QR code (/pair). The Apple team ID comes from
+// Links file for the TV sign-in QR code (/pair) and the portal's connect link (/connect). The Apple team ID comes from
 // the APPLE_TEAM_ID Actions secret, so it appears only in the published file.
 // assetlinks.json (Android) is static, in public/.well-known.
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -19,6 +19,8 @@ const aasa = {
       components: [
         { "/": "/pair", comment: "A TV's sign-in QR code" },
         { "/": "/pair/", comment: "The same, with the trailing slash" },
+        { "/": "/connect", comment: "A member portal's link that fills in the server address" },
+        { "/": "/connect/", comment: "The same, with the trailing slash" },
       ],
     }],
   },
