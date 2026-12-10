@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+// A member portal's "Open in the app" link comes here
+// (reeltinee.app/connect#s=<server>). With the Reeltinee app installed the
+// phone opens the app instead, which fills in the address (Universal Links and
+// Android App Links: public/.well-known). Without it, this page says how to
+// get the app and shows the address to type. The address stays in the
+// fragment, which browsers never send to this site.
+---
+<Base title="Connect to your server" description="Get the Reeltinee app, then enter your server's address." noindex>
+  <meta name="referrer" content="no-referrer" slot="head" />
+  <div class="wrap prose pair">
+    <h1>Connect to your Reeltinee server</h1>
+    <div id="connect-ok" hidden>
+      <p class="lead">Your server's address is <strong id="connect-host"></strong>.</p>
+      <ol>
+        <li><a href="/download/">Install the Reeltinee app</a> on this device.</li>
+        <li>Open it and enter this address when it asks for your server:</li>
+      </ol>
+      <p><code id="connect-typed"></code></p>
+      <div class="actions">
+        <button class="button" id="connect-copy" type="button">Copy the address</button>
+      </div>
+      <p>Once the app is installed, opening this link again fills the address in for you.</p>
+    </div>
+    <div id="connect-bad">
+      <p class="lead">This link is incomplete.</p>
+      <p><a href="/download/">Install the Reeltinee app</a>, then enter the address of your Reeltinee server. Whoever runs it can tell you what it is.</p>
+    </div>
+  </div>
+</Base>
+<script>
+  import { readConnectLink } from "../connect-link.js";
+  const link = readConnectLink(location.hash, location.search);
+  if (link) {
+    document.getElementById("connect-host")!.textContent = link.host;
+    document.getElementById("connect-typed")!.textContent = link.typed;
+    const copy = document.getElementById("connect-copy") as HTMLButtonElement;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(link.typed);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Select the address above to copy it";
+      }
+    });
+    document.getElementById("connect-ok")!.hidden = false;
+    document.getElementById("connect-bad")!.hidden = true;
+  }
+</script>
