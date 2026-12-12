@@ -1,0 +1,38 @@
+---
+import Base from "../../layouts/Base.astro";
+import { topics, byTopic } from "../../help";
+---
+<Base title="Help" description="Short answers for people watching on Reeltinee: signing in, live TV, picture and sound, kids, movies and shows, and privacy.">
+  <div class="wrap prose help-index">
+    <h1>Help</h1>
+    <p class="lead">Short answers for watching on Reeltinee, with the steps on each device. If you're stuck, ask the person who invited you to their server: they run it and can see what's going on.</p>
+    <nav class="topics" aria-label="Topics">
+      {topics.map((t) => byTopic(t.id).length > 0 && <a href={`#${t.id}`}>{t.title}</a>)}
+    </nav>
+    {topics.map((t) => {
+      const list = byTopic(t.id);
+      return list.length > 0 && (
+        <section class="topic" aria-labelledby={t.id}>
+          <h2 id={t.id}>{t.title}</h2>
+          <ul class="questions">
+            {list.map((p) => (
+              <li><a href={`/help/${p.slug}/`}>{p.frontmatter.title}</a><span class="muted">{p.frontmatter.answer}</span></li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+    <p class="after">Running your own server? See <a href="/self-host/">Self-host</a>. For anything else, see <a href="/support/">Support</a>.</p>
+  </div>
+</Base>
+<style>
+  .topics { display: flex; flex-wrap: wrap; column-gap: 1.1rem; margin: 0 0 1rem; }
+  .topics a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+  .topic { border-top: 1px solid var(--rule); margin-top: 2rem; }
+  .topic h2 { margin-top: 1em; }
+  .questions { list-style: none; padding-left: 0; }
+  .questions li { display: flex; flex-direction: column; gap: .2em; padding: .7em 0; margin: 0; }
+  .questions li + li { border-top: 1px solid var(--rule); }
+  .questions a { font-weight: 700; font-size: 1.08em; }
+  .after { margin-top: 3rem; }
+</style>

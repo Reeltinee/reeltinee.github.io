@@ -1,0 +1,29 @@
+---
+import Prose from "../../layouts/Prose.astro";
+import { pages, topics, byTopic, longDate, type HelpPage } from "../../help";
+
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props as { page: HelpPage };
+const f = page.frontmatter;
+const topic = topics.find((t) => t.id === f.topic)!;
+const toc = page.getHeadings().filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text }));
+const related = byTopic(f.topic).filter((p) => p.slug !== page.slug);
+const { Content } = page;
+---
+<Prose title={f.title} description={f.answer} lead={f.answer} toc={toc}>
+  <p class="crumbs"><a href="/help/">Help</a> · <a href={`/help/#${topic.id}`}>{topic.title}</a></p>
+  <Content />
+  <p class="written muted">Written for {f.versions}. Updated {longDate(f.updated)}.</p>
+  {related.length > 0 && (
+    <section class="related" aria-labelledby="more-questions">
+      <h2 id="more-questions">More in {topic.title}</h2>
+      <ul>{related.map((p) => <li><a href={`/help/${p.slug}/`}>{p.frontmatter.title}</a></li>)}</ul>
+    </section>
+  )}
+</Prose>
+<style>
+  .crumbs { font-size: .95em; }
+  .written { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .95em; }
+</style>

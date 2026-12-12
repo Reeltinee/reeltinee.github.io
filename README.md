@@ -29,6 +29,17 @@ assets in `public/brand/` come from reeltinee-ios `Branding/assets/`: the header
 wordmarks are `logos/wordmark-{dark,light}-small.svg`, and the touch icon and
 favicon come from `icons/ios-mid-century{,-small}.png`.
 
+## Help pages
+
+`/help/` answers members' questions, one short page per question in `src/help/<slug>.md`.
+The apps' Help links open it (Apple TV and Google TV show it as a QR code), so keep the
+address and the slugs. Each page's frontmatter has the question (`title`), the `answer` in a
+sentence or two (shown first, and on the index), its `topic` (listed in `src/help.ts`), an
+`order`, the app and server `versions` the steps were checked against, and the day it was
+`updated`. Then come the steps, one `##` section per device, with menu names in bold exactly as
+the apps show them. Recheck a page against the apps when a release changes its steps, and bump
+both lines. `draft: true` keeps a page out of the build until its feature is on.
+
 ## Screenshots
 
 `public/shots/` holds the site's own screenshots, taken on the demo server (open-licensed films and
