@@ -1,11 +1,14 @@
 // A small check on the built site: every page exists, the pages the App Store
 // links to have their text, internal links resolve, and no placeholder leaked.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const dist = new URL("../dist/", import.meta.url).pathname;
-const pages = ["", "download/", "self-host/", "roadmap/", "support/", "privacy/"];
 const fail = [];
+// The help pages (src/help/*.md): the index and one page per question.
+const help = existsSync(join(dist, "help")) ? readdirSync(join(dist, "help"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `help/${d.name}/`) : [];
+if (help.length < 10) fail.push(`only ${help.length} help pages`);
+const pages = ["", "download/", "self-host/", "roadmap/", "support/", "privacy/", "help/", ...help];
 const html = (p) => readFileSync(join(dist, p, "index.html"), "utf8");
 
 for (const p of pages) {
@@ -24,6 +27,10 @@ for (const p of pages) {
   // between text and a tag on the next line.
   for (const [m] of h.matchAll(/[A-Za-z0-9]<a [^>]*>[^<]*<\/a>|<\/a>[A-Za-z0-9]/g)) {
     fail.push(`/${p}: text runs into a link: ${m.slice(0, 80)}`);
+  }
+  // Plain and fast: no script or stylesheet from another site.
+  for (const [m] of h.matchAll(/<(?:script|link)[^>]+(?:src|href)="(?:https?:)?\/\/[^"]*"[^>]*>/g)) {
+    if (!/rel="canonical"/.test(m)) fail.push(`/${p}: outside resource ${m.slice(0, 80)}`);
   }
   for (const [, src] of h.matchAll(/src="(\/[^"]*)"/g)) {
     if (!existsSync(join(dist, src))) fail.push(`/${p}: missing image ${src}`);
@@ -47,6 +54,9 @@ if (existsSync(aasaPath)) {
 }
 if (!/What the developer receives/.test(html("privacy/"))) fail.push("privacy policy text missing");
 if (!/Getting started/.test(html("support/"))) fail.push("support text missing");
+// The apps' Help links open /help/ (Apple TV and Google TV as a QR code).
+if (!/How do I sign in\?/.test(html("help/"))) fail.push("help index lists no questions");
+for (const p of help) if (!/Written for .+\. Updated [A-Z][a-z]+ \d{1,2}, \d{4}\./.test(html(p))) fail.push(`/${p}: no "Written for … Updated …" line`);
 
 if (fail.length) { console.error(fail.join("\n")); process.exit(1); }
 console.log(`site check: ${pages.length} pages OK`);
