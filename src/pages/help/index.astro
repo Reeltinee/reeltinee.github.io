@@ -1,11 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Light from "../../components/Light.astro";
 import { topics, byTopic } from "../../help";
 ---
 <Base title="Help" description="Short answers for people watching on Reeltinee: signing in, live TV, picture and sound, kids, movies and shows, and privacy.">
+  <Light title="Help" tone="yellow" cat="peek" lead="Short answers for watching on Reeltinee, with the steps on each device. If you're stuck, ask the person who invited you to their server: they run it and can see what's going on." />
   <div class="wrap prose help-index">
-    <h1>Help</h1>
-    <p class="lead">Short answers for watching on Reeltinee, with the steps on each device. If you're stuck, ask the person who invited you to their server: they run it and can see what's going on.</p>
     <nav class="topics" aria-label="Topics">
       {topics.map((t) => byTopic(t.id).length > 0 && <a href={`#${t.id}`}>{t.title}</a>)}
     </nav>

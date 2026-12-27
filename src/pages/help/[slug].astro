@@ -12,7 +12,7 @@ const toc = page.getHeadings().filter((h) => h.depth === 2).map((h) => ({ id: h.
 const related = byTopic(f.topic).filter((p) => p.slug !== page.slug);
 const { Content } = page;
 ---
-<Prose title={f.title} description={f.answer} lead={f.answer} toc={toc}>
+<Prose tone="yellow" title={f.title} description={f.answer} lead={f.answer} toc={toc}>
   <p class="crumbs"><a href="/help/">Help</a> · <a href={`/help/#${topic.id}`}>{topic.title}</a></p>
   <Content />
   <p class="written muted">Written for {f.versions}. Updated {longDate(f.updated)}.</p>

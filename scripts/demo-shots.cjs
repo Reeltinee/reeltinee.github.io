@@ -1,5 +1,5 @@
 // reeltinee.app screenshots from the Reeltinee demo server, as its screenshots account.
-// Usage: node scripts/demo-shots.cjs <out dir>, then convert to public/shots/*.jpg (README, "Screenshots").
+// Usage: node scripts/demo-shots.cjs <out dir>, then convert to public/shots/*.webp (README, "Screenshots").
 // Every picture is taken at twice the page's size (SCALE=1 for the old size). TZ_ID picks the
 // time zone the guide shows (default: the machine's).
 // Besides the site's five pictures it writes film/: Continue Watching and the guide, scrolled

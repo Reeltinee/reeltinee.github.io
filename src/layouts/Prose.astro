@@ -1,16 +1,17 @@
 ---
 import Base from "./Base.astro";
+import Light from "../components/Light.astro";
+import type { ComponentProps } from "astro/types";
 import type { TocEntry } from "../lib";
-interface Props { title: string; description?: string; lead?: string; toc?: TocEntry[]; }
-const { title, description, lead, toc } = Astro.props;
+interface Props { title: string; description?: string; lead?: string; toc?: TocEntry[]; tone?: ComponentProps<typeof Light>["tone"]; cat?: ComponentProps<typeof Light>["cat"]; }
+const { title, description, lead, toc, tone, cat } = Astro.props;
 // On a wide screen, a page with several sections lists them beside the text.
 const contents = toc && toc.length >= 3 ? toc : undefined;
 ---
 <Base title={title} description={description}>
+  <Light title={title} lead={lead} tone={tone} cat={cat} />
   <div class:list={["wrap", "page", { "has-toc": contents }]}>
     <article class="prose">
-      <h1>{title}</h1>
-      {lead && <p class="lead">{lead}</p>}
       <slot />
     </article>
     {contents && (

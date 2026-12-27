@@ -1,0 +1,19 @@
+---
+// The top of a text page: one of the home page's lights, with the page's title on it and
+// sometimes the cat on its lower edge. The cat is decoration, so it is hidden from readers.
+interface Props { title: string; lead?: string; tone?: "red" | "green" | "blue" | "yellow"; cat?: "peek" | "sit" | "sleep"; }
+import Cat from "./Cat.astro";
+const { title, lead, tone = "blue", cat } = Astro.props;
+// "sign-in" stays on one line.
+const parts = title.split(/(\S+-\S+)/);
+---
+<div class:list={["light", tone, cat && `with-${cat}`]}>
+  {cat && <Cat />}
+  <div class="wrap">
+    <h1>{parts.map((p, i) => i % 2 ? <span class="whole">{p}</span> : p)}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    {cat === "peek" && <svg class="cat" viewBox="60 0 1320 620" aria-hidden="true"><use href="#whisk"/><use href="#headshape"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/><use href="#eyes"/><use href="#lids" y="16"/></g></svg>}
+    {cat === "sit" && <svg class="cat" viewBox="-70 0 1930 1420" aria-hidden="true"><use href="#sitting"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/><use href="#eyes"/><use href="#lids" y="24"/></g></svg>}
+    {cat === "sleep" && <svg class="cat" viewBox="0 60 2500 1284" aria-hidden="true"><use href="#sleeping"/></svg>}
+  </div>
+</div>

@@ -1,0 +1,27 @@
+---
+// What every page has in its <head>: title, description, share picture, icons.
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const {
+  title,
+  noindex = false,
+  description = "Watch live TV, movies and shows in one app, from a server you run at home.",
+} = Astro.props;
+const full = title ? `${title} · Reeltinee` : "Reeltinee: every day's a matinee";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/app-mid-century-180.png">
+<meta property="og:title" content={full}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL("/og.jpg", Astro.site)}>
+<meta property="og:image:alt" content="You’re sitting too close: three lights, red, green and blue, and a black cat in front of them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111229">
