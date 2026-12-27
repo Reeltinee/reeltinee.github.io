@@ -18,7 +18,7 @@
   // Touch screens scroll the page ahead of any script, so a film pinned to the screen shakes against the
   // text. There the film is part of the page: drawn once, scrolled by the browser, and only the
   // picture being read is drawn again.
-  const touch = matchMedia('(pointer: coarse)'), inPage = () => touch.matches || root.clientWidth <= 1000;
+  const touch = matchMedia('(pointer: coarse)'), narrow = matchMedia('(max-width: 1000px)'), inPage = () => touch.matches || narrow.matches;
 
   const vs = `#version 300 es
     in float angle; out float twist; in vec3 pos; in vec3 info; in vec2 size; uniform vec2 half_; out vec3 v; out vec2 z;
@@ -230,11 +230,11 @@
   let laid = '';
   function measure() {
     if (!ready) return;
-    const vw = root.clientWidth, vh = innerHeight, page = inPage(), stacked = vw <= 1000;
+    const vw = root.clientWidth, vh = innerHeight, page = inPage(), stacked = narrow.matches;
     // Safari's address bar changes the window's height while scrolling; the film doesn't depend on it.
-    const now = [vw, Math.round(sign.getBoundingClientRect().top + scrollY), devicePixelRatio, sharp, page || vh].join();
+    const now = [vw, stacked, ...[...shots, sign].map((e) => Math.round(e.getBoundingClientRect().top + scrollY)), devicePixelRatio, sharp, page || vh].join();
     if (now === laid) return;
-    laid = now;
+    laid = now; frames = []; before = 0;
     const dpr = Math.min(devicePixelRatio || 1, sharp), base = film.getBoundingClientRect().top + scrollY;
     const W = shots[0].offsetWidth, edge = W * EDGE, pad = W * PAD;
     const boxes = shots.map((s) => { const r = s.querySelector('img').getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, w: r.width, x: r.left + r.width / 2 - vw / 2 }; });
@@ -504,7 +504,7 @@
       if (quiet.matches || !root.classList.contains('live')) return stop();
       ready = true; root.classList.add('running'); measure();
       const sizes = new ResizeObserver(measure);
-      [document.body, film, gate].forEach((e) => sizes.observe(e));
+      [document.body, film, gate, ...texts].forEach((e) => sizes.observe(e));
       addEventListener('resize', measure);
     } catch { stop(); }
   });
