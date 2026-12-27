@@ -44,10 +44,13 @@ both lines. `draft: true` keeps a page out of the build until its feature is on.
 
 `public/shots/` holds the site's own screenshots, taken on the demo server (open-licensed films and
 public-domain classics) as its `screenshots` account: `home-desktop` (Home at 1440),
-`home-shelves` (the same page scrolled to Your channels), `home-tv` (1920, keyboard
-focus on the Continue Watching row, the backdrop following it), `home-phone`
-(390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch). Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` writes the PNGs
-(the TV shot focuses a next-episode card), then convert each to JPEG.
+`home-shelves` (Home scrolled to Your channels, with that row moved up as anyone can in Settings),
+`home-tv` (1920, keyboard focus on a next-episode card in Continue watching, the backdrop following
+it), `home-phone` (390) and `live-tv` (the guide). Retake them when the UI changes:
+`node scripts/demo-shots.cjs <dir>` writes the PNGs at twice those sizes (`SCALE=1` for the sizes
+themselves; `TZ_ID=<time zone>` picks whose evening the guide shows), and `film/`, Continue watching
+and the guide scrolled along step by step, for pictures that move. Look at each one, then convert
+it to JPEG.
 
 ## Settings
 
