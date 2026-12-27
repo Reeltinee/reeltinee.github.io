@@ -7,12 +7,12 @@
   if (!gl) return;
   const FS = `#version 300 es
 precision highp float; precision highp int;
-uniform sampler2D T; uniform vec2 res, pitch, anc, cell, size; uniform float dpr, near, real, zoom; uniform bool vert; uniform vec4 rect; uniform float floorY;
+uniform sampler2D T; uniform vec2 res, pitch, pin, cell, size; uniform float dpr, near, real, zoom; uniform bool vert; uniform vec4 rect; uniform float floorY;
 out vec4 o;
 float box(vec2 q, vec2 h, float r){q=abs(q)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
-  vec2 r=(p-anc)/pitch+.5, id=floor(r), f=r-id, tx=cell+id, uv=(cell+r)/size;
+  vec2 r=(p-pin)/pitch+.5, id=floor(r), f=r-id, tx=cell+id, uv=(cell+r)/size;
   vec3 smoothc=texture(T,uv).rgb;
   float ins=step(0.,tx.x)*step(0.,tx.y)*step(tx.x,size.x-1.)*step(tx.y,size.y-1.);
   vec3 c=texelFetch(T,ivec2(clamp(tx,vec2(0),size-1.)),0).rgb;
@@ -80,7 +80,7 @@ void main(){
     const t = mix(p, ss(0, 1, p), .55), f = R[2] / size[0], sq = 1 - ss(0, .42, t);
     const px = Math.exp(mix(Math.log(W), Math.log(f), t)), py = px * Math.pow(P0[1] / W, sq);
     const m = ss(.3, 1, t), end = [R[0] + (cell[0] + .5) * f, R[1] + (cell[1] + .5) * f], a = [mix(A0[0], end[0], m), mix(A0[1], end[1], m)];
-    gl.uniform2f(U.res, W, H); gl.uniform1f(U.dpr, dpr); gl.uniform2f(U.pitch, px, py); gl.uniform2f(U.anc, ...a); gl.uniform2f(U.cell, ...cell); gl.uniform2f(U.size, ...size);
+    gl.uniform2f(U.res, W, H); gl.uniform1f(U.dpr, dpr); gl.uniform2f(U.pitch, px, py); gl.uniform2f(U.pin, ...a); gl.uniform2f(U.cell, ...cell); gl.uniform2f(U.size, ...size);
     gl.uniform1f(U.near, ss(.01, .12, t)); gl.uniform1f(U.real, ss(.08, .3, t)); gl.uniform1i(U.vert, vert); gl.uniform1f(U.zoom, px / f);
     gl.uniform4f(U.rect, a[0] - (cell[0] + .5) * px, a[1] - (cell[1] + .5) * py, size[0] * px, size[1] * py);
     gl.uniform1f(U.floorY, a[1] + (V - 90 - end[1]) * px / f);
