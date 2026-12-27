@@ -1,5 +1,6 @@
 // The film: one ribbon that leaves the big screen, runs through the four views and ends in the
-// letter board's sign. Scroll drives the strip. Only the view being read plays. Without WebGL, with reduced
+// letter board's sign. With a mouse, scroll drives the strip; on a touch screen
+// it lies in the page. Only the view being read plays. Without WebGL, with reduced
 // motion or before it is ready, the page shows the same film standing still.
 (() => {
   const root = document.documentElement;
@@ -12,9 +13,12 @@
   const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   // Even speed with soft ends: the picture lets go of the page, waits, and lands.
   const glide = (t) => { const e = .22, c = 1 / (1 - e); return t < e ? c * t * t / (2 * e) : t > 1 - e ? 1 - c * (1 - t) ** 2 / (2 * e) : c * (t - e / 2); };
-  const touch = matchMedia('(pointer: coarse)');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-  const EDGE = .065, PAD = .049, ROWS = 240, FLOATS = 9;
+  const EDGE = .065, PAD = .049, ROWS = 720, FLOATS = 9;
+  // Touch screens scroll the page ahead of any script, so a film pinned to the screen shakes against the
+  // text. There the film is part of the page: drawn once, scrolled by the browser, and only the
+  // picture being read is drawn again.
+  const touch = matchMedia('(pointer: coarse)'), inPage = () => touch.matches || root.clientWidth <= 1000;
 
   const vs = `#version 300 es
     in float angle; out float twist; in vec3 pos; in vec3 info; in vec2 size; uniform vec2 half_; out vec3 v; out vec2 z;
@@ -23,7 +27,7 @@
     precision highp float; in vec3 v; in vec2 z; in float twist; out vec4 o;
     uniform vec2 span[4]; uniform vec4 crop[4]; uniform float phase, pitch, edge, dpr, height, reach; uniform vec3 slot;
     uniform sampler2D t0,t1,t2,t3,stock;
-    uniform vec4 play; // active picture, shutter, translation, camera push
+    uniform vec2 lamp; uniform vec4 play; // active picture, shutter, translation, camera push
     float box(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
     float band(float x){return exp2(-x*x);}
     float noise(vec2 p){
@@ -119,7 +123,7 @@
       c=mix(c,vec3(1.,.81,.46),clamp(mark,0.,1.));
       // A softbox reflected in the turning acetate. The skew across the
       // width and view direction make the reflection travel as the film feeds.
-      float reflected=twist*2.+v.x*.46+1.12*(y/height-.5);
+      float reflected=twist*2.+v.x*.46+1.12*((y-lamp.x)/lamp.y-.5);
       float facing=sin(reflected);
       float arc=cos(reflected);
       float spec=(band((facing-.72)*4.)*.22+band((facing-.71)*14.)*.23)*smoothstep(-.28,.45,arc);
@@ -176,14 +180,17 @@
   let sharp = 1.75;
   const REACH = .22;
   const rest = [-1, 1, 0, 1];
+  let settle = 0;
   let shown = rest;
+  let kept = false;
   let gl, u, data, g = null, last = scrollY, speed = 0, running = false, ready = false;
 
   // One step at a time, so opening the page never holds up a tap or a scroll.
   const breath = () => new Promise((go) => setTimeout(go, 0));
   async function start(tv) {
-    gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+    gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: inPage() });
     if (!gl) throw new Error('no WebGL2');
+    kept = gl.getContextAttributes().preserveDrawingBuffer;
     const prog = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
       const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(prog, sh);
@@ -207,7 +214,7 @@
     await breath();
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('film shader');
     gl.useProgram(prog);
-    u = Object.fromEntries(['half_', 'span', 'crop', 'phase', 'pitch', 'edge', 'dpr', 'height', 'reach', 'slot', 'play'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+    u = Object.fromEntries(['half_', 'span', 'crop', 'phase', 'pitch', 'edge', 'dpr', 'height', 'reach', 'slot', 'play', 'lamp'].map((n) => [n, gl.getUniformLocation(prog, n)]));
     ['t0', 't1', 't2', 't3', 'stock'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(prog, n), i));
     data = new Float32Array((ROWS + 1) * 2 * FLOATS);
     const idx = new Uint16Array(ROWS * 6);
@@ -220,17 +227,15 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
+  let laid = '';
   function measure() {
-    const vw = root.clientWidth, stacked = vw <= 1000, dpr = Math.min(devicePixelRatio || 1, sharp);
-    // A phone's toolbars come and go while it scrolls: keep the taller window's size.
-    const vh = touch.matches && g && g.vw === vw && innerHeight > g.vh * .75 ? Math.max(g.vh, innerHeight) : innerHeight;
-    const reach = Math.round(vh * REACH), pw = Math.round(vw * dpr), ph = Math.round((vh + 2 * reach) * dpr);
-    const resized = canvas.width !== pw || canvas.height !== ph;
-    if (resized) {
-      canvas.width = pw; canvas.height = ph;
-    }
-    canvas.style.width = vw + 'px'; canvas.style.height = vh + 2 * reach + 'px';
-    const base = film.getBoundingClientRect().top + scrollY;
+    if (!ready) return;
+    const vw = root.clientWidth, vh = innerHeight, page = inPage(), stacked = vw <= 1000;
+    // Safari's address bar changes the window's height while scrolling; the film doesn't depend on it.
+    const now = [vw, Math.round(sign.getBoundingClientRect().top + scrollY), devicePixelRatio, sharp, page || vh].join();
+    if (now === laid) return;
+    laid = now;
+    const dpr = Math.min(devicePixelRatio || 1, sharp), base = film.getBoundingClientRect().top + scrollY;
     const W = shots[0].offsetWidth, edge = W * EDGE, pad = W * PAD;
     const boxes = shots.map((s) => { const r = s.querySelector('img').getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, w: r.width, x: r.left + r.width / 2 - vw / 2 }; });
     // The grown screen, at its full size whatever its scale is right now.
@@ -254,13 +259,68 @@
     const into = { x: 0, a: T * 4, w: sw, m: sw * EDGE };
     keys.push({ s: end - 20, ...into }, { s: end, ...into });
     const from = tour - 48, to = Math.max(from + 200, boxes[0].top - (stacked ? vh * .17 : (vh - boxes[0].h) / 2));
-    // In a tall window the first view shows before any scrolling: it stands still until the film moves.
-    const early = boxes[0].top < vh;
-    root.classList.toggle('early', early);
-    g = { vw, vh, dpr, reach, base, early, edge, boxes, crop, keys, screen, lip, rim, end, from, to, bend: stacked ? .3 : 1, deep: stacked ? Math.min(1, 390 / vw) : 1 };
+    if (page) {
+      const top = tour + rim + screen.h * .6, h = Math.ceil(end - top), fine = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(4.2e6 / (vw * h)), gl.getParameter(gl.MAX_TEXTURE_SIZE) / h);
+      size(vw, h, fine);
+      canvas.style.transform = ''; canvas.style.top = top - base + 'px';
+      keys[0].w = keys[1].w = screen.w * .8;
+      g = { page, top, h, dpr: fine, reach: 0 };
+    } else {
+      const reach = Math.round(vh * REACH);
+      size(vw, vh + 2 * reach, dpr); canvas.style.top = '';
+      // In a tall window the first view shows before any scrolling. There the still film stays until the
+      // moving one, already unrolled, takes its place.
+      g = { dpr, reach, base, early: boxes[0].top < vh };
+    }
+    root.classList.toggle('in-page', page);
+    root.classList.toggle('early', !!g.early);
+    g = { ...g, vw, vh, edge, boxes, crop, keys, screen, lip, rim, end, from, to, bend: stacked ? .3 : 1, deep: stacked ? Math.min(1, 390 / vw) : 1 };
     // A new size empties the canvas: fill it before it is shown.
-    if (resized) draw(scrollY, speed, shown);
+    if (page) {
+      root.classList.remove('unspooling'); root.classList.add('rolling');
+      drawn = -1; drawPage(rest);
+    } else draw(scrollY, speed, shown);
     wake();
+  }
+  function size(w, h, dpr) {
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  }
+
+  // The whole film at once, in the page's own coordinates. `only`: just that view's picture, when the
+  // canvas keeps the rest (a window that was wide at first doesn't).
+  let drawn = -1;
+  function drawPage(motion, only = -1) {
+    const { vw, h, dpr, top, boxes, edge } = g, H = h / 2;
+    canvas.hidden = false;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (only < 0) {
+      gl.disable(gl.SCISSOR_TEST);
+      for (let i = 0; i <= ROWS; i++) {
+        const s = top + h * i / ROWS, k = at(s), c = Math.cos(k.a), n = Math.sin(k.a), R = k.w / 2, D = R * n * g.deep;
+        const slant = D * .16 * c * c;
+        const shade = .45 + .55 * smooth(s, g.lip + g.rim, g.lip + g.rim + 90);
+        const light = (.3 + .7 * Math.abs(c) + .34 * Math.max(0, Math.sin(k.a * 2)) ** 5) * shade;
+        // Perspective widens the near edge; heights stay the page's.
+        const y = s - top - H, l = 1 + D / 1500, q = 1 - D / 1500;
+        data.set([k.x - R * c, (y - slant) * l, -D, -1, s - top, light, k.w, k.m, k.a, k.x + R * c, (y + slant) * q, D, 1, s - top, light, k.w, k.m, k.a], i * 2 * FLOATS);
+      }
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, data);
+      gl.uniform2f(u.half_, vw / 2, H);
+      gl.uniform2fv(u.span, boxes.flatMap((b) => [b.top - top, b.top + b.h - top]));
+      gl.uniform4fv(u.crop, g.crop);
+      gl.uniform1f(u.pitch, edge * .78); gl.uniform1f(u.phase, edge * .78 * 400);
+      gl.uniform1f(u.edge, edge); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.height, h); gl.uniform1f(u.reach, 0);
+      gl.uniform3f(u.slot, -1e6, 1e6, 1e6);
+      gl.uniform2f(u.lamp, 0, g.vw * 2.1);
+    } else if (kept) {
+      const b = boxes[only];
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(0, Math.floor((h - (b.top - top + b.h + 2)) * dpr), canvas.width, Math.ceil((b.h + 4) * dpr));
+    }
+    gl.uniform4fv(u.play, motion);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, ROWS * 6, gl.UNSIGNED_SHORT, 0);
   }
 
   function at(s) {
@@ -284,14 +344,15 @@
     const t = clamp((y - g.from) / (g.to - g.from)), out = glide(t);
     const top0 = mix(screen.top, first.top, out), h0 = mix(screen.h, first.h, out), shift = top0 - first.top;
     // The loose end runs ahead of the picture until it is out of sight.
-    const tip = t < 1 ? Math.min(g.end, top0 + h0 + g.edge * .75 * smooth(t, 0, .1) + t * t * vh * 1.5) : g.end;
-    const aside = smooth(out, 0, .72);   // the picture glides to its text as a whole, with only a gentle bend
+    const tip = t < 1 && !g.early ? Math.min(g.end, top0 + h0 + g.edge * .75 * smooth(t, 0, .1) + t * t * vh * 1.5) : g.end;
+    const aside = g.early ? 1 : smooth(out, 0, .72);   // the picture glides to its text as a whole, with only a gentle bend
     const a = Math.max(screen.top, y - g.reach - 140), b = Math.min(tip, y + vh + g.reach + 140), H = vh / 2;
+    gl.disable(gl.SCISSOR_TEST);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (b <= a) return;
     for (let i = 0; i <= ROWS; i++) {
       const s = a + (b - a) * i / ROWS, yv = s - y - H, k = at(s), free = smooth(s, g.lip, g.lip + 220);
-      const far = Math.max(0, Math.abs(yv) / H - .5) * free * (1 - smooth(s, g.end - 260, g.end - 40)), loose = t < 1 ? smooth(s, tip - 260, tip) * free * smooth(t, .05, .3) : 0;
+      const far = Math.max(0, Math.abs(yv) / H - .5) * free * (1 - smooth(s, g.end - 260, g.end - 40)), loose = t < 1 && !g.early ? smooth(s, tip - 260, tip) * free * smooth(t, .05, .3) : 0;
       const z = (-far * far * 420 + Math.sin(s * .0062 + 1) * v * 130 * free) * g.bend + loose * loose * 90;
       const x = k.x * aside + Math.sin(s * .0048) * v * k.w * .06 * g.bend * free;
       // Where the film passes the phone copy, hold its edge parallel to
@@ -306,7 +367,7 @@
       const light = (.3 + .7 * Math.abs(c) + .34 * Math.max(0, Math.sin(turn * 2)) ** 5 * Math.min(1, free * 2)) * shade - far * .2;
       data.set([x - R * c, yv - tilt, z - D, -1, s - y, light, k.w, k.m, turn, x + R * c, yv + tilt, z + D, 1, s - y, light, k.w, k.m, turn], i * 2 * FLOATS);
     }
-    gl.uniform4fv(u.play, motion);
+    gl.uniform4fv(u.play, motion); gl.uniform2f(u.lamp, 0, vh);
     gl.uniform2f(u.half_, vw / 2, H + g.reach);
     gl.uniform2fv(u.span, boxes.flatMap((q, i) => i ? [q.top - y, q.top + q.h - y] : [top0 - y, top0 + h0 - y]));
     gl.uniform4fv(u.crop, g.crop);
@@ -325,14 +386,15 @@
   let current = -1, began = 0, lastDip = -Infinity, timer = 0, dip = false;
   function playback(y, now) {
     const phone = g.bend < 1;
-    const focus = g.vh * (phone ? .33 : .50);
+    const vh = g.page ? innerHeight : g.vh;
+    const focus = vh * (phone ? .33 : .50);
     let index = -1, distance = Infinity;
-    const arrived = smooth(y, g.to - (g.to - g.from) * .22, g.to - (g.to - g.from) * .11);
+    const arrived = g.page ? 1 : smooth(y, g.to - (g.to - g.from) * .22, g.to - (g.to - g.from) * .11);
     if (arrived > 0) g.boxes.forEach((box, i) => {
       const d = Math.abs(box.top + box.h / 2 - y - focus);
       if (d < distance) { index = i; distance = d; }
     });
-    const radius = Math.min(g.vh * (phone ? .33 : .34), g.vw * (phone ? .74 : .235));
+    const radius = Math.min(vh * (phone ? .33 : .34), g.vw * (phone ? .74 : .235));
     if (distance >= radius) index = -1;
     if (current !== index) {
       current = index;
@@ -373,7 +435,7 @@
 
   // Draw fewer pixels when a device can't keep up while it scrolls, and leave the still film
   // when even that is too slow. A phone's power saving runs at 30 frames a second, which is fine.
-  let before = 0, frames = [];
+  let before = 0, frames = [], calm = false;
   function pace(now, moving) {
     const took = now - before;
     before = moving ? now : 0;
@@ -382,6 +444,8 @@
     if (frames.length < 20) return;
     const middle = frames.sort((a, b) => a - b)[10];
     frames = [];
+    // In the page only the picture being read is drawn, at 24 frames a second: leave it still.
+    if (g.page) { if (middle > 90) { calm = true; drawPage(rest, drawn); } return; }
     if (middle < 42) return;
     if (sharp > 1 && g.dpr > 1) { sharp = g.dpr > 1.25 ? 1.25 : 1; measure(); }
     else stop();
@@ -392,6 +456,15 @@
     clearTimeout(timer);
     if (!ready || document.hidden) return;
     const y = scrollY;
+    if (g && g.page) {
+      if (calm) return;
+      const motion = playback(y, now), i = motion[0];
+      if (drawn >= 0 && drawn !== i) drawPage(rest, drawn);
+      if (i >= 0) drawPage(motion, i);
+      drawn = i;
+      pace(now, i >= 0 && motion !== rest);
+      return;
+    }
     speed += (clamp((y - last) / 70, -1, 1) - speed) * .11;
     if (y === last && Math.abs(speed) < .003) speed = 0;
     last = y;
@@ -410,11 +483,15 @@
     if (document.hidden) { current = -1; speed = 0; }
     else wake();
   });
-  function stop() { clearTimeout(timer); ready = false; canvas.hidden = true; root.classList.remove('live', 'running', 'early', 'rolling', 'unspooling'); }
+  function stop() { clearTimeout(timer); clearTimeout(settle); ready = false; canvas.hidden = true; root.classList.remove('live', 'running', 'early', 'rolling', 'unspooling', 'in-page'); }
 
   canvas.addEventListener('webglcontextlost', stop);
   quiet.addEventListener('change', () => { if (quiet.matches) stop(); });
-  addEventListener('scroll', wake, { passive: true });
+  // In the page nothing follows the scroll: a view starts once the page has come to rest.
+  addEventListener('scroll', () => {
+    if (!g || !g.page) return wake();
+    clearTimeout(settle); settle = setTimeout(wake, 120);
+  }, { passive: true });
   addEventListener('load', async () => {
     try {
       const tv = shots[0].querySelector('img');

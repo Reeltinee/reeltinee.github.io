@@ -222,3 +222,8 @@ footer p{max-width:62ch}
   .rolling .film article:after{top:auto;bottom:0;height:var(--turn)}
   .rolling .film article:last-child:after{height:var(--turn)}
 }
+
+/* Touch screens: the film is part of the page and comes out from behind the screen. */
+.in-page #ribbon{z-index:0}
+.in-page .gate{z-index:1}
+.in-page .film .text{z-index:2}

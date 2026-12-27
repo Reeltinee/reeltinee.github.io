@@ -40,11 +40,14 @@ description and share picture from `components/Head.astro`.
 - `src/home/projection.js`: the menu, and the screen that grows as you scroll.
 - `src/home/film.js`: the moving film, drawn with WebGL2 without a library. The view being read plays
   for about seven seconds, from the page's own screenshots; the crops in `atlas()` and `picture()`
-  are in the screenshots' pixels, so recheck them after a retake.
+  are in the screenshots' pixels, so recheck them after a retake. With a mouse on a wide window
+  the film moves with the scroll. On touch screens and up to 1000 px wide it's part of the page, drawn
+  once and scrolled by the browser: a script there always runs behind the finger.
 - `public/home/`: the scenery, and the still curls of film.
 
 Without scripts, WebGL2 or motion (the visitor's reduced motion setting), the same film stands
-still. A device that can't keep up while scrolling first gets fewer pixels, then the still film.
+still. A computer that can't keep up while scrolling first gets fewer pixels, then the still film; a
+phone that can't keep up shows its views without playing them.
 
 Everything the page says must be true of the latest release.
 
