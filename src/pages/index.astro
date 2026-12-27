@@ -15,11 +15,10 @@ import { GH } from "../lib";
   <link rel="preload" as="font" type="font/woff2" crossorigin href={barlow}>
 </head>
 <body>
-<a class="skip" href="#continue">Skip to content</a>
+<a class="skip" href="#app">Skip to content</a>
 <Cat />
-<main>
+<main id="main">
 <div class="scene" id="scene">
-  <div class="mark" id="continue" tabindex="-1"><span id="shelves"></span></div>
   <div class="stage">
     <canvas aria-hidden="true"></canvas>
     <header><a class="brand" href="/" aria-label="Reeltinee home"><img src="/brand/wordmark-dark.svg" alt="Reeltinee" width="123" height="40"></a>
@@ -31,7 +30,7 @@ import { GH } from "../lib";
       <p class="go go2"><a class="btn line" href="/self-host/">Run a server</a></p>
       <p class="back" aria-hidden="true">Back up a little <span>↓</span></p>
     </div>
-    <section class="view" id="app" aria-labelledby="h2">
+    <section class="view" id="app" tabindex="-1" aria-labelledby="h2">
       <picture><source media="(max-width: 700px)" srcset="/shots/home-phone.webp" width="410" height="888">
         <img class="app" fetchpriority="high" src="/shots/home-desktop.webp" width="1920" height="1200" alt="Reeltinee’s Home: the movie you were watching at the top, then the Continue watching row. A black cat sits in front of the rest."></picture>
       <svg class="cat" viewBox="60 0 1320 1100" aria-hidden="true"><use href="#whisk"/><use href="#headshape"/>
@@ -40,6 +39,7 @@ import { GH } from "../lib";
       <p class="tell">Pick up where you left off. The movie you didn’t finish, your next episode and live channels are all in one row. New <span class="wide">movies</span><span class="slim">episodes</span> are right below, behind the cat.</p>
     </section>
   </div>
+  <div class="mark" id="continue"></div><div class="mark" id="shelves"></div>
 </div>
 
 <section class="bunny" id="live" aria-labelledby="h-bunny">

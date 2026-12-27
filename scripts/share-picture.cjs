@@ -1,5 +1,5 @@
-// Draws the picture a shared link shows (public/og.jpg, 1200x630) from the built home page's own
-// styles and drawings. Usage: npm run build && node scripts/share-picture.cjs   (needs Playwright)
+// Draws the picture a shared link shows (public/og.jpg, 1200x630) like the home page's
+// first view with the cat in front. Usage: node scripts/share-picture.cjs   (needs npm ci and Playwright)
 const { chromium } = require('playwright');
 const fs = require('node:fs'), path = require('node:path');
 const root = path.join(__dirname, '..');

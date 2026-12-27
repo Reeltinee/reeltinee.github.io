@@ -1,6 +1,6 @@
 // One light -> the whole picture -> the room it is in, and the cat. One shader draws the real screenshot's own texels as flat red, green and blue lights.
 (() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 700px)');
   if (still.matches) return;
   const $ = s => document.querySelector(s), root = document.documentElement;
   const canvas = $('canvas'), gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
@@ -47,11 +47,11 @@ void main(){
   const U = new Proxy({}, { get: (t, n) => t[n] ??= gl.getUniformLocation(P, n) });
 
   const img = $('.app'), pixel = $('.pixel'), scene = $('#scene'), stage = $('.stage'), cat = $('.cat'), face = $('.face'), ear1 = $('.ear1'), ear2 = $('.ear2'), head = $('header'), view = $('.view');
-  let W, H, V, low, dpr, vert, R, A0, P0, cell, cur = 0, raf = 0, size, over = false;
+  let W, H, V, low, dpr, vert, R, A0, P0, cell, cur = 0, raf = 0, size, tex, over = false, live = false;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => (x = clamp((x - a) / (b - a))) * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
 
-  function measure() {                     // only when the width changes, never for the address bar
-    W = stage.clientWidth; H = stage.clientHeight; V = view.offsetHeight; cat.style.transform = ''; low = H - (cat.getBoundingClientRect().top - stage.getBoundingClientRect().top) + 20; dpr = Math.min(devicePixelRatio || 1, 2); vert = W <= 700;
+  function measure() {                     // only when the stage changes size, never for the address bar
+    W = stage.clientWidth; H = stage.clientHeight; V = view.offsetHeight; cat.style.transform = ''; low = H - (cat.getBoundingClientRect().top - stage.getBoundingClientRect().top) + 20; dpr = Math.min(devicePixelRatio || 1, 2); vert = narrow.matches;
     canvas.width = W * dpr; canvas.height = H * dpr; gl.viewport(0, 0, canvas.width, canvas.height);
     const s = stage.getBoundingClientRect(), r = img.getBoundingClientRect(); R = [r.left - s.left, r.top - s.top, r.width, r.height];
     P0 = [W, pixel.offsetHeight]; A0 = [W / 2, pixel.offsetTop + pixel.offsetHeight / 2];
@@ -60,7 +60,7 @@ void main(){
     size = [img.naturalWidth, img.naturalHeight];
     // naturalWidth of a <picture> source is density-corrected; these are 1x files
     cell = size[0] < 700 ? [190, 206] : [1010, 262];
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.bindTexture(gl.TEXTURE_2D, tex ??= gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -93,18 +93,35 @@ void main(){
   }
   let last = 0;
   function tick(now) { raf = 0; const k = 1 - Math.exp(-Math.min(.25, last ? (now - last) / 1000 : .016) * 14); last = now; const g = target(), d = g - cur; cur = Math.abs(d) < .0004 ? g : cur + d * k; draw(cur); if (cur !== g || settle) raf = requestAnimationFrame(tick); else last = 0; }
-  const ask = () => { if (!over) raf ||= requestAnimationFrame(tick); };
-  function off() {                          // the graphics are gone, or motion is unwelcome: back to the page as it is without scripts
-    over = true; cancelAnimationFrame(raf); raf = 0; root.classList.remove('live', 'near', 'done', 'cat-in');
+  const ask = () => { if (live) raf ||= requestAnimationFrame(tick); };
+  function rest() {                         // back to the page as it is without scripts
+    live = false; cancelAnimationFrame(raf); raf = 0; root.classList.remove('live', 'near', 'done', 'cat-in');
     for (const e of [pixel, head]) { e.removeAttribute('style'); e.inert = false; }
     cat.removeAttribute('style'); for (const e of [face, ear1, ear2]) e.removeAttribute('transform');
+  }
+  function off() { over = true; rest(); }   // the graphics are gone, or motion is unwelcome
+  // the pinned scene is one screen high: a shorter one (a phone on its side) would cut its words off
+  const ruler = document.createElement('div'); ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;top:0';
+  function fits() { document.body.append(ruler); const h = ruler.offsetHeight; ruler.remove(); return h >= 622; }
+  function start() {
+    live = true; root.classList.add('live'); measure(); load(); shown = -1; cur = target(); draw(cur); requestAnimationFrame(() => requestAnimationFrame(() => { if (live) { shown = -1; draw(cur); } }));
+  }
+  function resized() {
+    if (over) return;
+    if (!fits()) { if (live) rest(); return; }
+    if (!live) { img.decode().catch(() => {}).then(() => { if (!over && !live && fits()) start(); }); return; }
+    if (stage.clientWidth === W && stage.clientHeight === H) return;
+    measure(); img.decode().catch(() => {}).then(() => { if (!live) return; load(); shown = -1; draw(cur); });
   }
   img.loading = 'eager';
   Promise.all([img.decode().catch(() => {}), document.fonts.load('700 60px Barlow', 'You')]).then(() => {
     if (still.matches) return;
-    root.classList.add('live'); measure(); load(); cur = target(); draw(cur); requestAnimationFrame(() => requestAnimationFrame(() => { shown = -1; draw(cur); }));
-    addEventListener('scroll', ask, { passive: true });
-    let w = innerWidth, h = innerHeight; addEventListener('resize', () => { if (over || (innerWidth === w && Math.abs(innerHeight - h) < 160)) return; w = innerWidth; h = innerHeight; measure(); img.decode().catch(() => {}).then(() => { if (over) return; load(); shown = -1; draw(cur); }); });
+    if (fits()) start();
+    // the scene has just made the page longer, so a link into it has to land again
+    if (live && ['#continue', '#shelves'].includes(location.hash) && performance.getEntriesByType('navigation')[0]?.type === 'navigate') $(location.hash).scrollIntoView();
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', resized);
+    // "Skip to content" goes to the end of the scene, where the view it leads to is whole
+    $('.skip').addEventListener('click', e => { if (!live) return; e.preventDefault(); view.focus({ preventScroll: true }); $('#continue').scrollIntoView(); });
     canvas.addEventListener('webglcontextlost', off); still.addEventListener('change', () => { if (still.matches) off(); });
   });
 })();

@@ -50,7 +50,8 @@ close.", and backs away until the whole app, the room and the cat are in view.
 - The other views move with CSS scroll timelines (`src/home/home.css`). The build leaves CSS
   unminified because the minifier breaks them (`astro.config.mjs`); `check-site.mjs` checks that
   they are still there.
-- Without scripts, WebGL or scroll timelines, and with reduced motion, the page is complete and still.
+- Without scripts, WebGL or scroll timelines, with reduced motion, and in windows too short for
+  the scene (a phone on its side), the page is complete and still.
 - The words name what the pictures show, so when a screenshot changes, read the text beside it.
 
 ## The cat
@@ -75,7 +76,8 @@ and public-domain classics):
 | `apple-tv`, `iphone` | Home in the Apple TV and iPhone apps |
 
 Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` writes the web app's as PNGs,
-at twice the size. Convert each to WebP. If Home changes, choose the pixel again (`cell` in `scene.js`).
+at twice the size. Convert each to WebP, and crop
+`live-tv-phone` (860x1060) from the left of `live-tv`. If Home changes, choose the pixel again (`cell` in `scene.js`).
 
 ## Settings
 

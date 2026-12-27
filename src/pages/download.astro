@@ -58,6 +58,7 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
   .server { --c: #fff6df; } .apple { --c: #2ee06f; } .android { --c: #ffdf48; } .browser { --c: #ff5245; }
   .room h2 { margin: 0 0 .4em; }
   .room :global(a:not(.button)) { color: inherit; text-decoration-color: currentColor; }
+  .room :global(:focus-visible) { outline-color: #111229; }
   .room pre { background: #111229; color: #fff6df; border: 0; }
   .room .button { background: #111229; color: #fff6df; border-color: #111229; }
   .room .actions { margin-bottom: 0; }

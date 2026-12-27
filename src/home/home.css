@@ -1,14 +1,15 @@
 /* Five colors and where they come from: three lights; yellow is red and green together; ink is the lights off; cream is all of them on. */
 @font-face{font-family:Barlow;src:url("@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:block}
 @font-face{font-family:DM;src:url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:swap}
-:root{--r:#ff5245;--g:#2ee06f;--b:#5b8cff;--y:#ffdf48;--floor:#f6c62f;--ink:#111229;--w:#fff6df;--top:74px;--foot:20px}
+:root{--r:#ff5245;--g:#2ee06f;--b:#5b8cff;--y:#ffdf48;--floor:#f6c62f;--ink:#111229;--w:#fff6df;--top:74px;--foot:20px;--sh:100vh}
+@supports (height:100svh){:root{--sh:100svh}}
 *{box-sizing:border-box;margin:0}
 html{background:var(--ink);color:var(--ink);font:400 18px/1.45 DM,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .defs{position:absolute}.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:#000;padding:12px 18px}.skip:focus{top:12px}
 h2{font:700 clamp(56px,6.4vw,96px)/.9 Barlow,Impact,sans-serif;letter-spacing:-.02em}p{text-wrap:pretty}
-/* where "Skip to content" and links to this view land: the end of the scene */
-.scene{position:relative}.mark{position:absolute;top:calc(100% - 100vh);top:calc(100% - 100svh);outline:none}
+/* where links to this view land: the end of the scene */
+.scene{position:relative}.mark{position:absolute;top:calc(100% - max(var(--sh),600px))}
 .stage{position:relative;overflow:hidden}canvas{display:none}
 header{position:relative;z-index:3;height:var(--top);padding:0 34px;display:flex;align-items:center;justify-content:space-between;color:var(--w)}header :focus-visible,footer :focus-visible{outline-color:#fff}
 .brand,.brand img{display:block}
@@ -29,7 +30,7 @@ h1 span{grid-row:1;padding:min(9vh,90px) 0 0 3.2vw}
 .back{display:none}
 
 /* 2. The room: a set, and someone in front of it */
-.view{position:relative;height:100vh;height:100svh;min-height:600px;outline:none;--aw:min(70vw,calc((100svh - 248px)*1.6));background:linear-gradient(var(--y) 0 calc(46px + var(--aw)*.625 + 40px),var(--floor) 0)}
+.view{position:relative;height:100vh;height:100svh;min-height:600px;outline:none;--aw:min(70vw,calc((max(var(--sh),600px) - 248px)*1.6));background:linear-gradient(var(--y) 0 calc(46px + var(--aw)*.625 + 40px),var(--floor) 0)}
 .app{position:absolute;top:46px;left:calc(50% - var(--aw)/2);width:var(--aw);height:auto;border-radius:10px;box-shadow:0 0 0 18px var(--ink)}
 .cat{position:absolute;left:50%;width:min(580px,39vw);margin-left:calc(min(580px,39vw)/-2);top:calc(46px + var(--aw)*.625 - 84px);height:auto;overflow:visible;fill:var(--ink)}
 .view h2{position:absolute;left:34px;bottom:30px;font-size:clamp(48px,5vw,82px)}
@@ -46,8 +47,9 @@ h1 span{grid-row:1;padding:min(9vh,90px) 0 0 3.2vw}
 .live .view{position:absolute;inset:0 0 auto;background:none}
 .live .app{opacity:0;box-shadow:none}.live.done .app{opacity:1}
 .live .cat{visibility:hidden}.live.cat-in .cat{visibility:visible}
-.live .view h2,.live .view .tell{opacity:0;visibility:hidden}
-.live.near .view h2,.live.near .view .tell{opacity:1;visibility:visible;transition:opacity .45s}
+/* unseen, but there for a screen reader */
+.live .view h2,.live .view .tell{opacity:0}
+.live.near .view h2,.live.near .view .tell{opacity:1;transition:opacity .45s}
 
 @media (min-width:701px) and (max-width:1240px){.live .back{display:none}}
 @media (max-width:700px){
@@ -62,7 +64,7 @@ h1 span{grid-row:1;padding:min(9vh,90px) 0 0 3.2vw}
   .go{padding:0 22px 2.8vh 26px}.go1{grid-row:2;grid-column:1/3}.go2{grid-row:3;grid-column:1}
   .btn{min-height:50px;font-size:17px;padding:0 22px}
   .live .back{grid-row:3;grid-column:2;padding:0 26px 4.4vh 0;font-size:16px;line-height:1.2}
-  .view{--aw:min(64vw,calc((100svh - 330px)*.55));background:linear-gradient(var(--y) 0 calc(100% - 90px),var(--floor) 0)}
+  .view{--aw:min(64vw,calc((max(var(--sh),600px) - 330px)*.55));background:linear-gradient(var(--y) 0 calc(100% - 90px),var(--floor) 0)}
   .view h2{top:26px;left:22px;bottom:auto;font-size:min(17vw,68px);line-height:.88}
   .wide{display:none}.slim{display:inline}
   .view .tell{top:158px;left:22px;right:22px;bottom:auto;width:auto;font-size:16px;line-height:1.38}
@@ -111,6 +113,16 @@ section a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-
 .hill{position:absolute;left:-10%;right:-10%;top:calc(var(--sky) + var(--m)*.41);height:60%;background:var(--ink);border-radius:50% 50% 0 0/14% 14% 0 0}
 .sit{--c:calc(var(--m)*.56);position:absolute;left:50%;width:var(--c);height:calc(var(--c)*.7358);margin-left:calc(var(--c)*-.41);top:calc(var(--sky) + var(--m)*.41 - var(--c)*.7358 + 4px)}
 
+/* an upright tablet: a bigger moon, so the words clear the cat */
+@media (min-width:701px) and (orientation:portrait){.mix{--m:calc(var(--d)*2.1);--from:.46}.sit{--c:calc(var(--m)*.5)}.sum p{width:calc(var(--m)*.72)}}
+@media (max-height:760px) and (min-width:701px){.sit{--c:calc(var(--m)*.5)}}
+/* a phone on its side, or a very short window: nothing is pinned, and sizes stop following the height */
+@media (max-height:619px) and (orientation:landscape){
+  @media (min-width:701px){.view .tell{right:16px;width:min(375px,28vw);font-size:16px;line-height:1.35}}
+  .mix{--d:min(300px,37vw);--m:calc(var(--d)*1.85)}.lamps{height:440px}.night{min-height:640px}.d1{transform:translate(-28vw,-20px)}.d2{transform:translate(0,30px)}.d3{transform:translate(28vw,-30px)}
+  .sit{--c:calc(var(--m)*.44)}.sum p{width:calc(var(--m)*.78);font-size:16px;margin-top:12px}
+}
+
 /* 6. The box */
 .empty{background:var(--g);height:100vh;height:100svh;min-height:680px;max-height:1000px;overflow:hidden;overflow:clip}
 .empty .tell{position:absolute;right:4vw;top:11vh;width:min(420px,29vw)}.empty h2{font-size:clamp(60px,7.4vw,118px);line-height:.86;margin-bottom:26px}
@@ -141,16 +153,18 @@ footer p{max-width:28em;font-size:16px}footer nav{display:flex;flex-wrap:wrap;ga
   .house{view-timeline:--house}
   .home{animation:back cubic-bezier(.3,0,.2,1) both;animation-timeline:--house;animation-range:entry 5% entry 85%;transform-origin:70% 0}
   @keyframes back{from{transform:scale(1.4)}}
+  @media (min-height:620px),(orientation:portrait){
   .mix{height:180vh;height:180lvh;view-timeline:--mix}
   .stick{position:sticky;top:0;height:100vh;height:100svh}
   .lamps,.night{position:absolute;inset:0;height:auto;min-height:0}.disc{top:var(--sky)}
   .disc,.disc span,.moon,.sum{animation:linear both;animation-timeline:--mix}
   .disc{animation-name:meet;animation-range:contain 6% contain 50%;animation-timing-function:cubic-bezier(.45,0,.25,1)}@keyframes meet{to{transform:none}}
   .disc span{animation-name:gone;animation-range:contain 12% contain 20%}@keyframes gone{to{opacity:0}}
-  .moon{animation-name:grow;animation-range:contain 47% contain 66%;animation-timing-function:cubic-bezier(.4,0,.3,1)}@keyframes grow{from{transform:scale(.6);opacity:0}16%{opacity:1}}
-  .sum{animation-name:come;animation-range:contain 62% contain 70%}@keyframes come{from{opacity:0;visibility:hidden}}
+  .moon{animation-name:grow;animation-range:contain 47% contain 66%;animation-timing-function:cubic-bezier(.4,0,.3,1)}@keyframes grow{from{transform:scale(var(--from,.6));opacity:0}16%{opacity:1}}
+  .sum{animation-name:come;animation-range:contain 62% contain 70%}@keyframes come{from{opacity:0}}
   /* it waits low behind the hill, under the names, and sits up as the moon grows */
   .sit{animation:situp cubic-bezier(.3,0,.2,1) both;animation-timeline:--mix;animation-range:contain 44% contain 62%}@keyframes situp{from{transform:translateY(55%)}}
+  }
   .empty{view-timeline:--empty}
   .peek svg{animation:pop cubic-bezier(.2,.7,.2,1) both;animation-timeline:--empty;animation-range:entry 60% contain 2%}@keyframes pop{from{transform:translateY(100%)}}
   /* the three lights of the first view go down one after the other; the words stay on */
@@ -171,7 +185,7 @@ footer p{max-width:28em;font-size:16px}footer nav{display:flex;flex-wrap:wrap;ga
   .home li{padding:16px 16px 18px;font-size:16px;border-radius:16px}.home b,.home .r-kids b{font-size:28px;line-height:1}
   .home .r-tv{display:block;padding:22px 22px 18px}.r-tv img{width:100%;margin-bottom:22px}
   .home .r-ph{padding-bottom:18px;justify-content:flex-end}.r-ph img{display:none}
-  .mix{--d:72vw;--m:128vw;--sky:51%}.disc{font-size:18vw}.d1{transform:translate(-11vw,-29vh)}.d2{transform:translate(19vw,-10vh)}.d3{transform:translate(-20vw,9vh)}
+  .mix{--d:72vw;--m:128vw;--sky:51%;--from:.5625}.disc{font-size:18vw}.d1{transform:translate(-11vw,-29vh)}.d2{transform:translate(19vw,-10vh)}.d3{transform:translate(-20vw,9vh)}
   .lamps{height:100vh;height:100svh}.sit{--c:calc(var(--m)*.5)}
   .sum{width:330px;max-width:88vw}.sum h2{font-size:41px}.sum p{width:auto;font-size:16px;margin-top:12px}
   .empty{height:auto;max-height:none;min-height:0;padding:76px 0 0}
@@ -183,6 +197,11 @@ footer p{max-width:28em;font-size:16px}footer nav{display:flex;flex-wrap:wrap;ga
   .set h2 span,.set h2 .w1,.set h2 .w2,.set h2 .w3{grid-column:1;margin:0 10px 8px;border-radius:18px;padding:2vw 0 0 18px;font-size:25vw;line-height:.95}
   .set h2 .w1{grid-row:1}.set h2 .w2{grid-row:2}.set h2 .w3{grid-row:3}
   .set .say{grid-row:4;grid-column:1;padding:12px 28px 0;font-size:26px}.set .go{padding:0 26px 0 0;justify-self:end;align-self:center}.set .go1{grid-row:2;grid-column:1}.set .go2{grid-row:3;grid-column:1}
-  @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){@keyframes grow{from{transform:scale(.5625);opacity:0}16%{opacity:1}}}}
   footer{display:block;padding:30px 22px 44px}footer nav{display:grid;grid-template-columns:auto auto;margin-top:16px}
 }
+/* a small phone on its side */
+@media (max-width:700px) and (max-height:619px) and (orientation:landscape){
+  .mix{--d:min(72vw,290px);--m:min(128vw,600px)}.lamps{height:640px}.disc{font-size:64px}
+  .d1{transform:translate(-70px,-170px)}.d2{transform:translate(110px,-20px)}.d3{transform:translate(-90px,150px)}
+}
+@media (max-width:359px) and (orientation:portrait){.mix{--m:150vw;--from:.48}.sit{--c:calc(var(--m)*.42)}.sum h2{font-size:34px}}
