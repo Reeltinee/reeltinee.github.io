@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="glass" x2=".2" y2="1">
+  <stop stop-color="#071e22"/><stop offset=".66" stop-color="#27605c"/><stop offset=".68" stop-color="#184544"/><stop offset="1" stop-color="#0a2528"/>
+ </linearGradient>
+ <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#ffdeb0"/><stop offset=".23" stop-color="#bed5c2"/><stop offset=".31" stop-color="#5f9187"/><stop offset=".6" stop-color="#234647"/><stop offset=".64" stop-color="#0e272b"/><stop offset=".92" stop-color="#52817a"/><stop offset="1" stop-color="#152d30"/></linearGradient>
+ <g id="light">
+  <path fill="#091d21" d="M18 94l13-5 27 37-2 42-41-1z"/>
+  <path fill="url(#chrome)" d="M20 85l10 1 23 42-1 27-32 2z"/>
+  <path fill="#9c3631" d="M23 91l6-1 17 37-6 22-14 1z"/>
+  <path fill="#ff664c" d="M25 96l16 31-5 18h-7z"/>
+  <path fill="#ffce88" d="M29 114l8 14-4 13z"/>
+ </g>
+ <g id="wheel"><rect x="42" y="174" width="48" height="48" rx="11" fill="#081c1f"/></g>
+ <g id="cab">
+  <path fill="#0c282b" d="M51 96Q80 19 103 12C135 2 285 2 317 12Q340 19 369 96Z"/>
+  <path fill="var(--roof,#ffd496)" d="M47 97Q80 18 105 12C139 3 281 3 315 12Q340 18 373 97Z"/>
+  <path fill="#fff1c9" d="M75 47Q92 16 108 14C151 6 270 7 313 14Q323 16 335 32Q315 12 209 14Q98 13 75 47Z"/>
+  <path fill="#0f3536" stroke="#0a282a" stroke-width="4" d="M63 93Q80 36 110 24C141 15 278 15 310 24Q340 36 357 93Z"/>
+  <path fill="url(#glass)" stroke="#83b4a4" stroke-width="2" d="M83 91Q94 43 115 29Q210 16 305 29Q326 43 337 91Z"/>
+  <path fill="#87b2a0" opacity=".25" d="M109 44l25-14 57-4-93 51zm23 25 78-42h13z"/>
+  <path fill="#0b2427" d="M98 91l5-11 26-5q-4-26 19-25t17 26l22 5 7 10h28l14-12 15-5q-3-19 13-19t15 19l25 6 9 11z"/>
+  <path fill="#061c1e" d="M84 91q10-12 70-10h110q64-4 70 10zM209 35V24h3v11h13v6h-30v-6z"/>
+  <path fill="#426564" d="M61 84Q210 74 359 84l13 11H48Z"/>
+ </g>
+ <g id="chassis">
+  <ellipse cx="210" cy="217" rx="209" ry="13" fill="#0a2225"/>
+  <use href="#wheel"/><use href="#wheel" transform="translate(420) scale(-1 1)"/>
+  <use href="#cab"/>
+  <path fill="currentColor" d="M19 82l46 5q145-8 290 0l46-5-3 101-24 14H46l-25-14Z"/>
+  <path fill="#0a282a" opacity=".53" d="M21 112l46 3 18 9q125 10 250 0l18-9 46-3v80H21Z"/>
+  <path fill="#fff2c4" opacity=".55" d="M22 83l54 6q135-10 268 0l54-6-57 11q-131-9-262 0zm38 25q150-9 300 0l-25 2q-125-5-250 0z"/>
+  <path fill="#081f23" d="M54 103l26 8q130-5 260 0l26-8-28 11-8 34H90l-8-34z" opacity=".45"/>
+  <path fill="url(#chrome)" d="M14 154Q210 164 406 154l-4 29-70 10H88l-70-10Z"/>
+  <path fill="#0a2024" d="M59 146l65 1 86-8 86 8 65-1-8 7H67z"/>
+  <path fill="#ffd7a2" d="M54 145l90-1 66-12 66 12 90 1-90 2-66-8-66 8z"/>
+  <path fill="url(#chrome)" d="M175 157h70l6 37h-82z"/>
+  <rect fill="#0a2224" x="180" y="161" width="60" height="27" rx="2"/>
+  <path fill="#ffdda3" d="M186 165h48v17h-48z"/>
+  <path stroke="#623a32" stroke-width="9" stroke-dasharray="3 2 4 1 2 5" d="M190 174h40"/>
+  <path fill="#efd5a4" d="M172 114l38 6 38-6-38 13z"/>
+ </g>
+</defs>
+<symbol id="fins" viewBox="0 0 420 234">
+ <use href="#chassis"/>
+ <path fill="currentColor" d="M16 153L10 61q8-11 83 49l-16 43zM404 153l6-92q-8-11-83 49l16 43z"/>
+ <path fill="#ffbf89" d="M10 64q4-16 80 44L19 68v62zm400 0q-4-16-80 44l71-40v62z"/>
+ <use href="#light"/><use href="#light" transform="translate(420) scale(-1 1)"/>
+ <path fill="url(#chrome)" d="M10 155l60-4-1 37-55-6zm400 0-60-4 1 37 55-6z"/>
+</symbol>
+<symbol id="coupe" viewBox="0 0 420 234">
+ <use href="#chassis" transform="translate(0 17) scale(1 .92)"/>
+ <path fill="currentColor" d="M16 159Q-1 89 49 90q39-2 45 71zm388 0q17-70-33-69-39-2-45 71z"/>
+ <path fill="#fbd9a7" d="M16 111q13-37 55-10-37-13-55 10zm388 0q-13-37-55-10 37-13 55 10z"/>
+ <g stroke="url(#chrome)" stroke-width="6" fill="#ff634a"><circle cx="47" cy="133" r="17"/><circle cx="373" cy="133" r="17"/></g>
+ <path fill="#ffbb75" d="M36 131q10-19 21-1zm326 0q10-19 21-1z"/>
+ <path fill="url(#chrome)" d="M8 159h100v30L8 184zm404 0H312v30l100-5z"/>
+</symbol>
+</svg>

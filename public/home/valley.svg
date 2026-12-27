@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#1d5351"/><stop offset=".65" stop-color="#102b2d"/></linearGradient>
+ <path id="cactus" d="M-6 0l-1-49q-22 0-22-19v-31q5-11 10 0l1 30q1 8 11 9v-72q7-15 14 0v49q11-2 12-10v-25q6-11 10 0v25q0 19-22 22L6 0Z"/>
+ <g id="pole"><path d="M-2 0v-60h4V0zm-10-56v-2h24v2zm3-2v-3h1v3zm16 0v-3h1v3z"/></g>
+ <g id="sedan">
+ <path d="M1 22l3-9 10-2 6-8Q23 0 40 0t20 3l6 8 9 1 4 10v9H1Z" fill="#0c3032"/>
+ <path d="M16 12l7-8Q40 1 57 4l6 8Z" fill="#34706a"/>
+ <path d="M3 14l14 1-13 1m71-2-13 1 13 1M0 26l74-1-22 2" fill="#f5ce9d"/>
+ <path d="M5 18h7v4H5zm62 0h7v4h-7z" fill="#f67b56"/>
+ </g>
+</defs>
+<!-- streaks high over the valley -->
+<g fill="#ffcf9d" opacity=".58">
+ <path d="M0 112h79l41 8 97 5-46 4-171-4zm155 31 110 2-61 4zm1094-24 79-10 32-9h80v14zm-110 31 104-6 65 2zm197 15 104-9v7z"/>
+ <path d="M0 192l72-9 103 5 57 7 81 5H0zm1280 39 96-15 64 5v6z"/>
+</g>
+<path fill="#bc6751" d="M0 230l56 17 48 10 51 20 66-8 37-34 11-34 6-1 3-19 45-3 3 42 10 23 132 60h475l89-32 63-7 32-24 18-8 11-20 16-1 5 31 38 17 42 4 81-30 102 21v163H0Z"/>
+<path fill="#9c5141" d="M987 316l121-55 69 14 86-12 34-23 10-38 6-3 5-34 42-2 5 17 5 3 2 41 11 15 21 12 36 1v126H0V216l46-4 8 10 5 36 63 24 49 5 111-36 74 35 76 29z"/>
+<path fill="#713f38" d="M1318 165l5 22-6 45 26 12 23 20-86 6 27-24 7-39zM1350 184l8 48-9-4zM0 215l16 47 73 31-89 9z"/>
+<path fill="#455354" d="M0 264l92 12 51 25 48 8 49-13 35-3 62-18 100 38h613l65-24 42 2 16 7 79-12 43-17 33 3 42-5 70-30v165H0Z"/>
+<path fill="#255457" d="M0 276l115 40 92 10 74-3 95-27 79 22 534 6 144-28 49 23 82-4 109-30 67 4v105H0Z"/>
+<g fill="#214346">
+ <use href="#pole" transform="translate(1278 366) scale(1.55)"/><use href="#pole" transform="translate(1204 365) scale(1.1)"/><use href="#pole" transform="translate(1152 368) scale(.88)"/>
+ <path fill="none" stroke="#214346" stroke-width="1.6" d="M1440 195q-63 72-174 82-40 31-70 25-25 17-51 14l-70 17m365-128q-68 65-151 72-33 30-77 25-35 20-53 14l-74 23"/>
+</g>
+<path fill="#113b3e" d="M0 301l105 23 184 29 91-18 134 22h536l112-11 41 6 95-11 105-26 37-2v111H0Z"/>
+<g fill="#103437">
+ <use href="#cactus" transform="translate(64 364) scale(1.45)"/>
+ <use href="#cactus" transform="translate(118 366) scale(.53)"/>
+ <use href="#cactus" transform="translate(1382 369) scale(1.36)"/>
+ <use href="#cactus" transform="translate(1329 370) scale(.66)"/>
+ <use href="#cactus" transform="translate(294 371) scale(.58)"/>
+ <path d="M0 346l43 7 25-10 6 8 18-10-3 14 111 19h1100l57-12-13-10 25 4 5-15 6 10 21-4 39-20v90H0Z"/>
+</g>
+<path fill="url(#road)" d="M0 387h1440v213H0Z"/>
+<g fill="#639188" opacity=".55"><path d="M0 405h1440v2H0zm0 22 540-5-327 9zm1440-8-576 5 576 2zM618 392 265 533l39-4zm211 0 318 131h42z"/></g>
+<use href="#sedan" x="38" y="368"/><use href="#sedan" x="137" y="367"/><use href="#sedan" x="250" y="368"/><use href="#sedan" x="1110" y="366"/><use href="#sedan" x="1224" y="368"/><use href="#sedan" x="1330" y="366"/>
+</svg>

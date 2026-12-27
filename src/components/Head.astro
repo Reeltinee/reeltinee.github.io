@@ -1,0 +1,32 @@
+---
+// What every page has in its <head>: title, description, share picture, icons.
+// `night` is for the home page, which is dark whatever the visitor's setting is.
+interface Props { title?: string; description?: string; noindex?: boolean; night?: boolean; }
+const {
+  title,
+  noindex = false,
+  night = false,
+  description = "Reeltinee is a TV server you run yourself, with apps for iPhone, iPad, Apple TV and Google TV. Watch live TV with a guide, plus your own films and series.",
+} = Astro.props;
+const full = title ? `${title} · Reeltinee` : "Reeltinee: every day's a matinee";
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+---
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{full}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
+  <link rel="icon" type="image/png" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/brand/app-mid-century-180.png">
+  <meta property="og:title" content={full}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL("/og.jpg", Astro.site)}>
+  <meta name="twitter:card" content="summary_large_image">
+  {night ? <meta name="theme-color" content="#102B2D"> : <>
+    <meta name="theme-color" content="#102B2D" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F7E9DB" media="(prefers-color-scheme: light)">
+  </>}
