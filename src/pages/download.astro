@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Light from "../components/Light.astro";
 import { releases, GH } from "../lib";
 const TESTFLIGHT = "https://testflight.apple.com/join/jB6ynhxJ";
 const s = releases.server, a = releases.apple, d = releases.android;
@@ -7,13 +8,12 @@ const apk = d?.assets.find((x) => x.name.endsWith(".apk"));
 const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
 ---
 <Base title="Download" description="Get the Reeltinee server and the apps for iPhone, iPad, Apple TV, Google TV and Android phones.">
-  <div class="wrap prose">
-    <h1>Download</h1>
-    <p class="lead">Every app connects to a Reeltinee server, either your own or one someone has invited you to. Reeltinee doesn't include any content.</p>
+  <Light title="Download" tone="blue" cat="sit" lead="Every app connects to a Reeltinee server, either your own or one someone has invited you to. Reeltinee doesn't include any content." />
+  <div class="wrap prose rooms">
 
-    <section class="dl">
+    <section class="room server">
       <h2>Server</h2>
-      <p>Runs in Docker on a Linux machine (x86&#8209;64).{s && <> Latest release: <a href={s.url}>{s.tag}</a>, {date(s.date)}.</>}</p>
+      <p>Runs in Docker on a Linux machine (x86&#8209;64 or 64&#8209;bit ARM).{s && <> Latest release: <a href={s.url}>{s.tag}</a>, {date(s.date)}.</>}</p>
       <pre><code>docker pull ghcr.io/reeltinee/reeltinee:{s ? s.tag.replace(/^v/, "") : "latest"}</code></pre>
       <div class="actions">
         <a class="button" href="/self-host/">Set it up</a>
@@ -21,7 +21,7 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
       </div>
     </section>
 
-    <section class="dl">
+    <section class="room apple">
       <h2>iPhone, iPad and Apple TV</h2>
       <p>One app works on all three. It plays video with the device's own hardware and supports AirPlay and Google Cast.</p>
       <p>For now it's a <strong>public beta on TestFlight</strong>, ahead of the App Store. Install Apple's TestFlight app first. One invite works on all three devices.</p>
@@ -31,7 +31,7 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
       </div>
     </section>
 
-    <section class="dl">
+    <section class="room android">
       <h2>Google TV, Android TV and Android phones</h2>
       <p>One app for TVs and phones. On a TV it's built for the remote, with the full live TV guide, and your Continue Watching row appears on the Google TV home screen. Phones and tablets get a touch layout. It's still early and hasn't been tested on many real TVs yet.</p>
       {!apk && <p><strong>A signed APK to sideload is coming.</strong> Until then, you can build it from source.</p>}
@@ -45,13 +45,22 @@ const date = (iso?: string) => iso ? new Date(iso).toLocaleDateString("en-US", {
       </div>
     </section>
 
-    <section class="dl">
+    <section class="room browser">
       <h2>Any browser</h2>
       <p>The server comes with a web app that works in any modern browser on a computer, phone or TV. On a phone you can add it to your home screen. There's nothing to install.</p>
     </section>
   </div>
 </Base>
 <style>
-  .dl { border-top: 1px solid var(--rule); margin-top: 2rem; }
-  .dl h2 { margin-top: 1.2em; }
+  /* The house from the home page, one room per kind of device. */
+  .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .room { border-radius: 20px; padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--c); color: #111229; }
+  .server { --c: #fff6df; } .apple { --c: #2ee06f; } .android { --c: #ffdf48; } .browser { --c: #ff5245; }
+  .room h2 { margin: 0 0 .4em; }
+  .room :global(a:not(.button)) { color: inherit; text-decoration-color: currentColor; }
+  .room pre { background: #111229; color: #fff6df; border: 0; }
+  .room .button { background: #111229; color: #fff6df; border-color: #111229; }
+  .room .actions { margin-bottom: 0; }
+  @media (prefers-color-scheme: light) { .server { box-shadow: inset 0 0 0 3px #111229; } }
+  @media (max-width: 53.75em) { .rooms { grid-template-columns: minmax(0, 1fr); } }
 </style>

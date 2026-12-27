@@ -1,124 +1,109 @@
 ---
-import Base from "../layouts/Base.astro";
+// The home page: "The cat, too close". One light of a TV's pixel, the whole picture, the room
+// around it, and the cat, which gets sleepier in every view. It has its own layout and looks the
+// same in both color settings. src/home/scene.js draws the first scene (README, "The home page").
+import "../home/home.css";
+import barlow from "@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url";
+import Head from "../components/Head.astro";
+import Cat from "../components/Cat.astro";
 import { GH } from "../lib";
-
-// Screenshots live in public/shots/, taken on the demo server with an invented
-// catalog (README, "Screenshots").
-const sections = [
-  {
-    id: "continue",
-    title: "Pick up where you left off",
-    text: [
-      "Home opens on what you were watching. Films you stopped partway, the next episode of a series, and channels on right now (marked LIVE) share one row.",
-      "On a TV, the background changes to match the card you're on.",
-    ],
-    shot: "/shots/home-tv.jpg", w: 1600, h: 900,
-    alt: "Home on a TV: the next episode of Caminandes is selected in Continue Watching, and its picture fills the screen behind the row",
-  },
-  {
-    id: "shelves",
-    title: "Rows you can rearrange",
-    text: [
-      "Below that are series you haven't finished, your channels, new films and new episodes. Favorites and top-rated titles you haven't seen show up once there's something to show.",
-      "You can move any row up or down, or hide it, in Settings.",
-    ],
-    shot: "/shots/home-shelves.jpg", w: 1440, h: 900,
-    alt: "Home scrolled down to the Your channels row, with what's on each channel now, and the New films row below it",
-  },
-  {
-    id: "live",
-    title: "Live TV with a real guide",
-    text: [
-      "Add a TV tuner, an Xtream provider or an M3U playlist, plus XMLTV guide data. Catch-up works where your provider offers it. Channels start in a few seconds, and two people watching the same channel share one tuner.",
-      "Turn on recording to record a show or a whole series. Your recordings are in Live TV, next to the guide.",
-    ],
-    shot: "/shots/live-tv.jpg", w: 1440, h: 900,
-    alt: "Live TV: the program on now at the top, category filters, and a grid guide with seven channels",
-  },
-  {
-    id: "screens",
-    title: "On your TV, phone and computer",
-    text: [
-      "The web app works in any modern browser. There are apps for iPhone, iPad, Apple TV, Google TV and Android phones. The iPhone and iPad app can cast with AirPlay or Chromecast.",
-      "On a phone, Home, Live TV and Library are tabs at the bottom. Settings is under your profile picture.",
-    ],
-    shot: "/shots/home-phone.jpg", w: 640, h: 1386,
-    alt: "Home on a phone, with Home, Live TV and Library tabs at the bottom",
-    narrow: true,
-  },
-];
-const more = [
-  ["Jellyfin, Emby and Plex in one place", "Connect any mix of them. A film that's in two libraries shows up once, with both versions. Where you stopped and your favorites carry over."],
-  ["Less transcoding", "Reeltinee's own player decodes broadcast TV and most original files right in the browser. The server only converts what a device can't play."],
-  ["An account for everyone at home", "Sign in with a password or single sign-on. On a TV, scan a code with your phone instead of typing. Groups decide who sees which source, and a kids group can be limited by age rating."],
-  ["Subtitles that fit", "Shift subtitle timing in the web player. For Jellyfin titles, search for subtitles and download them without leaving the player."],
-  ["Private by design", "It runs on your hardware. There's no analytics or tracking, and nothing is sent to us. It's free and open source."],
-];
 ---
-<Base>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="copy">
-        <h1>Live TV, films and series, from your own server.</h1>
-        <p class="lead">Reeltinee runs on a computer you own. It puts your TV channels and your Jellyfin, Emby or Plex libraries in one app with a guide, on every TV, phone and computer in the house.</p>
-        <div class="actions cta">
-          <a class="button" href="/download/">Download</a>
-          <a class="button ghost" href="/self-host/">Run a server</a>
-        </div>
-      </div>
-      <figure class="shot">
-        <img src="/shots/home-desktop.jpg" alt="Reeltinee's Home: the film you were watching at the top, then Continue Watching with films, an episode and live channels" width="1440" height="900" fetchpriority="high">
-      </figure>
+<!doctype html>
+<html lang="en">
+<head>
+  <Head />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href={barlow}>
+</head>
+<body>
+<a class="skip" href="#continue">Skip to content</a>
+<Cat />
+<main>
+<div class="scene" id="scene">
+  <div class="mark" id="continue" tabindex="-1"><span id="shelves"></span></div>
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <header><a class="brand" href="/" aria-label="Reeltinee home"><img src="/brand/wordmark-dark.svg" alt="Reeltinee" width="123" height="40"></a>
+      <nav aria-label="Main"><a href="/help/">Help</a><a href={GH}>GitHub</a></nav></header>
+    <div class="pixel">
+      <h1><span class="w1">You’re </span><span class="w2">sitting </span><span class="w3">too <br>close.</span></h1>
+      <p class="say">Watch live TV, movies and shows in one app, from a server you run at home.</p>
+      <p class="go go1"><a class="btn" href="/download/">Download</a></p>
+      <p class="go go2"><a class="btn line" href="/self-host/">Run a server</a></p>
+      <p class="back" aria-hidden="true">Back up a little <span>↓</span></p>
     </div>
-  </section>
-
-  {sections.map((s, i) => (
-    <section class={"wrap feature" + (i % 2 ? " flip" : "") + (s.narrow ? " narrow" : "")} id={s.id}>
-      <div class="text">
-        <h2>{s.title}</h2>
-        {s.text.map((t) => <p>{t}</p>)}
-      </div>
-      <img src={s.shot} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async">
+    <section class="view" id="app" aria-labelledby="h2">
+      <picture><source media="(max-width: 700px)" srcset="/shots/home-phone.webp" width="410" height="888">
+        <img class="app" fetchpriority="high" src="/shots/home-desktop.webp" width="1920" height="1200" alt="Reeltinee’s Home: the movie you were watching at the top, then the Continue watching row. A black cat sits in front of the rest."></picture>
+      <svg class="cat" viewBox="60 0 1320 1100" aria-hidden="true"><use href="#whisk"/><use href="#headshape"/>
+        <g clip-path="url(#inhead)"><g class="ear1"><use href="#ear"/></g><g class="ear2"><use href="#ear" transform="translate(1440) scale(-1 1)"/></g><g class="face"><use href="#muzzle"/><use href="#eyes"/></g></g></svg>
+      <h2 id="h2">We meant <br>the cat.</h2>
+      <p class="tell">Pick up where you left off. The movie you didn’t finish, your next episode and live channels are all in one row. New <span class="wide">movies</span><span class="slim">episodes</span> are right below, behind the cat.</p>
     </section>
-  ))}
+  </div>
+</div>
 
-  <section class="wrap more" aria-labelledby="more">
-    <h2 id="more">Also included</h2>
-    <dl>
-      {more.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-    </dl>
-    <p class="muted small">The screenshots come from our demo server, which plays open-licensed films and public-domain classics.</p>
-  </section>
+<section class="bunny" id="live" aria-labelledby="h-bunny">
+  <h2 id="h-bunny">The cat saw <span>a bunny.</span></h2>
+  <div class="tell"><p>See what’s on now and what’s on next. Add a TV tuner, an Xtream provider or an M3U playlist, plus XMLTV guide data. Two people watching the same channel share one tuner.</p>
+    <p>You can also record a show, or the whole series. Catch-up works if your provider offers it.</p></div>
+  <div class="guide"><picture><source media="(max-width: 700px)" srcset="/shots/live-tv-phone.webp" width="860" height="1060"><img src="/shots/live-tv.webp" width="1920" height="1200" loading="lazy" alt="Reeltinee’s Live TV: Big Buck Bunny is on now, with the guide below it. A cat’s paw is reaching for the bunny."></picture></div>
+  <svg class="paw" viewBox="0 0 850 330" aria-hidden="true"><g transform="translate(850) scale(-1 1)"><use href="#pawshape" fill="#111229"/><use href="#pads"/></g></svg>
+</section>
 
-  <section class="wrap note">
-    <h2>Bring your own sources</h2>
-    <p>Reeltinee doesn't come with any channels, films or playlists, and it won't find them for you. It plays what you already have: your tuner, your subscriptions and your libraries. <a href="/self-host/#your-sources-and-the-law">Your sources and the law</a>.</p>
-    <div class="actions"><a class="button ghost" href={GH}>Source code on GitHub</a></div>
-  </section>
-</Base>
-<style>
-  .hero { padding: 3.5rem 0 3rem; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-  .lead { max-width: 36ch; }
-  .cta { margin: 1.6rem 0 0; }
-  .shot { margin: 0; }
-  img { border-radius: 12px; display: block; box-shadow: 0 18px 40px -12px var(--shadow); }
-  .feature { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 3rem 0; border-top: 1px solid var(--rule); }
-  .feature.flip .text { order: 2; }
-  .feature.narrow { grid-template-columns: 1.4fr 1fr; }
-  .feature.narrow img { max-width: min(320px, 100%); justify-self: center; }
-  .feature h2 { margin-top: 0; }
-  .feature p { color: var(--muted); max-width: 46ch; }
-  .more { border-top: 1px solid var(--rule); padding-top: 1rem; }
-  .more dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem 3rem; margin: 1.5rem 0; }
-  .more dt { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 1.35rem; color: var(--accent); }
-  .more dd { margin: .2rem 0 0; color: var(--muted); max-width: 46ch; }
-  .small { font-size: .9em; }
-  .note { border-top: 1px solid var(--rule); margin-top: 2rem; }
-  .note > * { max-width: 35em; }
-  @media (max-width: 53.75em) {
-    .hero-grid, .feature, .feature.narrow { grid-template-columns: 1fr; gap: 1.5rem; }
-    .feature.flip .text { order: 0; }
-    .more dl { grid-template-columns: 1fr; }
-  }
-</style>
+<section class="house" id="server" aria-labelledby="h-house">
+  <span id="screens"></span>
+  <h2 id="h-house">One server for <br>the whole house.</h2>
+  <div class="home">
+    <svg class="roofcat" viewBox="60 0 1320 720" aria-hidden="true"><g fill="none" stroke-width="150" stroke-linecap="round"><path stroke="#111229" d="M1200 640C1440 660 1500 840 1440 1050"/><path stroke="#ff5245" d="M1448 1020L1440 1050"/></g><use href="#whisk"/><use href="#headrest"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/><use href="#eyes"/><use href="#lids" y="16"/></g></svg>
+    <div class="roof" aria-hidden="true"></div>
+    <ul>
+      <li class="r-tv"><img src="/shots/apple-tv.webp" width="1280" height="720" loading="lazy" alt="Reeltinee on a TV"><div><b>In the living room</b> Apple TV and Google TV. Scan a code with your phone to sign in.</div></li>
+      <li class="r-ph"><div><b>In bed</b> iPhone, iPad and Android phones. Cast from an iPhone or iPad with AirPlay or Chromecast.</div><img src="/shots/iphone.webp" width="660" height="1434" loading="lazy" alt="Reeltinee on a phone"></li>
+      <li class="r-kids"><div><b>In the kids’ room</b> Everyone gets their own account. You can limit a kids group by age rating.</div></li>
+      <li class="r-desk"><div><b>At the desk</b> Any modern browser.</div></li>
+      <li class="r-srv"><div><b>In the closet</b> The server, on a computer you own. It only converts video when a device can’t play it.</div> <a href="/self-host/">How to run a server</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mix" id="libraries" aria-labelledby="h-mix">
+  <span id="more"></span>
+  <div class="stick">
+    <div class="lamps"><p class="disc d1"><span>Jellyfin</span></p><p class="disc d2"><span>Emby</span></p><p class="disc d3"><span>Plex</span></p></div>
+    <div class="night"><div class="moon" aria-hidden="true"></div>
+      <div class="sum"><h2 id="h-mix">Jellyfin, Emby and Plex, all in one library.</h2>
+        <p>Connect any mix of the three. If a movie is in two of them, you’ll see it once, with both versions. Your favorites carry over, and so does your place in the movie.</p></div>
+      <svg class="sit" viewBox="-70 0 1930 1420" aria-hidden="true"><use href="#sitting"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/><use href="#eyes"/><use href="#lids" y="24"/></g></svg>
+      <div class="hill" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="empty" id="sources" aria-labelledby="h-empty">
+  <div class="tell"><h2 id="h-empty">The box is empty.</h2>
+    <p>Reeltinee doesn’t come with any channels, movies or playlists, and it won’t find them for you. It plays what you already have.</p>
+    <p>It runs on your own computer. There’s no tracking, and nothing is sent to us. It’s free and open source.</p>
+    <p><a href="/self-host/#your-sources-and-the-law">Your sources and the law</a></p></div>
+  <div class="box">
+    <div class="flap fl" aria-hidden="true"></div><div class="flap fr" aria-hidden="true"></div>
+    <div class="peek" aria-hidden="true"><svg viewBox="60 0 1320 700"><use href="#whisk"/><use href="#headshape"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/><use href="#eyes"/><use href="#lids" y="34"/></g></svg></div>
+    <div class="front"><p class="print">Bring <br class="slim">your <br class="wide">own <br class="slim">channels, <br>movies <br class="slim">and <br class="wide">shows.</p><p class="sticker">Cat not included.</p></div>
+  </div>
+</section>
+
+<section class="out" id="end" aria-labelledby="h-end">
+  <svg class="asleep" viewBox="0 60 2500 1284" aria-hidden="true"><use href="#sleeping"/></svg>
+  <div class="set">
+    <h2 id="h-end"><span class="w1">Lights </span><span class="w2">out, </span><span class="w3">cat.</span></h2>
+    <p class="say">Every day’s a matinee.</p>
+    <p class="go go1"><a class="btn" href="/download/">Download</a></p>
+    <p class="go go2"><a class="btn line" href="/self-host/">Run a server</a></p>
+  </div>
+</section>
+</main>
+<footer><p>Free and open source under the Apache 2.0 license. Reeltinee includes no content.</p>
+  <nav aria-label="Footer"><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a><a href="/roadmap/">Roadmap</a><a href={GH}>Source on GitHub</a></nav></footer>
+<script>
+  import "../home/scene.js";
+</script>
+</body>
+</html>

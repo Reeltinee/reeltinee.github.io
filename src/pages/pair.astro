@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Light from "../components/Light.astro";
 // A TV's sign-in QR code links here (reeltinee.app/pair#s=<server>&c=<code>).
 // With the Reeltinee app installed the phone opens the app instead (Universal
 // Links and Android App Links: public/.well-known). Without it, this page
@@ -8,8 +9,8 @@ import Base from "../layouts/Base.astro";
 ---
 <Base title="Approve a TV" description="Approve a TV's sign-in on your Reeltinee server." noindex>
   <meta name="referrer" content="no-referrer" slot="head" />
+  <Light title="Approve sign-in on your TV" tone="blue" />
   <div class="wrap prose pair">
-    <h1>Approve sign-in on your TV</h1>
     <div id="pair-ok" hidden>
       <p class="lead">Your TV is waiting on <strong id="pair-host"></strong> with the code <strong id="pair-code"></strong>.</p>
       <p>Continue to approve it in your browser. You may need to sign in to Reeltinee there first.</p>

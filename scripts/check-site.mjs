@@ -36,6 +36,11 @@ for (const p of pages) {
     if (!existsSync(join(dist, src))) fail.push(`/${p}: missing image ${src}`);
   }
 }
+// The home page's pictures for narrow screens, and its scroll animations: a CSS minifier can
+// fold their timelines into a shorthand that no browser accepts (astro.config.mjs).
+for (const [, src] of html("").matchAll(/srcset="(\/[^" ]*)"/g)) if (!existsSync(join(dist, src))) fail.push(`/: missing image ${src}`);
+const css = [...html("").matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map(([, f]) => readFileSync(join(dist, f), "utf8")).join("") + html("");
+for (const t of ["bunny", "house", "mix", "empty", "out"]) if (!new RegExp(`animation-timeline:\\s*--${t}\\b`).test(css)) fail.push(`/: the scroll animation --${t} was lost in the build`);
 // The TV sign-in QR code's page and the app-link files (src/pair-link.js).
 if (!existsSync(join(dist, "pair", "index.html"))) fail.push("missing /pair/");
 else if (!/noindex/.test(html("pair/"))) fail.push("/pair/ must not be indexed");

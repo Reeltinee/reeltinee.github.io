@@ -1,0 +1,35 @@
+---
+// The cat's drawings, once per page; every view uses them by id: <use href="#sitting"/>.
+// It is one cat: the head, eye, paw and tail are each drawn once (README, "The cat").
+---
+<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+  <!-- one cat. The head, eye, paw and tail are each drawn once and used in every view; a sleepier cat only has lower lids. -->
+  <path id="headshape" d="M720 1900H103V613Q89 440 189 318C143 209 142 6 178 6Q231 -4 511 186L560 195 534 133 606 179 605 121 675 171 669 146 720 172 771 146 765 171 835 121 834 179 906 133 880 195 929 186Q1209 -4 1262 6C1298 6 1297 209 1251 318Q1351 440 1337 613V1900Z"/>
+  <!-- the same head, chin down -->
+  <path id="headrest" d="M720 720H290C160 720 108 690 103 613Q89 440 189 318C143 209 142 6 178 6Q231 -4 511 186L560 195 534 133 606 179 605 121 675 171 669 146 720 172 771 146 765 171 835 121 834 179 906 133 880 195 929 186Q1209 -4 1262 6C1298 6 1297 209 1251 318Q1351 440 1337 613C1332 690 1280 720 1150 720Z"/>
+  <!-- the same head on a sitting body -->
+  <path id="sitshape" d="M103 613Q89 440 189 318C143 209 142 6 178 6Q231 -4 511 186L560 195 534 133 606 179 605 121 675 171 669 146 720 172 771 146 765 171 835 121 834 179 906 133 880 195 929 186Q1209 -4 1262 6C1298 6 1297 209 1251 318Q1351 440 1337 613C1350 760 1500 900 1500 1180 1500 1330 1440 1420 1330 1420H110C0 1420-60 1330-60 1180-60 900 90 760 103 613Z"/>
+  <clipPath id="inhead"><use href="#headshape"/></clipPath>
+  <g id="ear"><path fill="#ff5245" d="M218 77Q277 95 414 223L371 215 395 243 330 240 345 254 265 301Q215 213 218 77"/><path fill="#111229" d="M200 147l35 72-13-49 41 76-5-33 52 71-54 56Z"/></g>
+  <g id="cheek" fill="#fff6df"><path d="M492 460Q290 410-19 424 240 394 492 452"/><path d="M480 479Q220 469-30 541 152 466 480 471"/><path d="M500 501Q260 530 90 631 245 523 500 493"/><circle cx="530" cy="456" r="6"/><circle cx="548" cy="479" r="6"/><circle cx="567" cy="454" r="6"/></g>
+  <g id="ears"><use href="#ear"/><use href="#ear" transform="translate(1440) scale(-1 1)"/></g>
+  <g id="muzzle"><use href="#cheek"/><use href="#cheek" transform="translate(1440) scale(-1 1)"/>
+    <path fill="#ff5245" d="M720 470C694 458 658 425 680 417Q720 406 760 417C782 425 746 458 720 470Z"/><path fill="none" stroke="#fff6df" stroke-width="7" stroke-linecap="round" d="M720 472Q701 518 658 496M720 472Q739 518 782 496"/></g>
+  <g id="eye"><path fill="#ffdf48" d="M-156-28Q-53-3 149-10C112 88-74 96-156-28Z"/><path fill="#111229" d="M-47-12Q0-9 47-9C50 40 30 66 0 70-32 66-50 36-47-12Z"/>
+    <path fill="#ff5245" d="M4 4h9v24h-9z"/><path fill="#2ee06f" d="M16 4h9v24h-9z"/><path fill="#5b8cff" d="M28 4h9v24h-9z"/></g>
+  <path id="lid" fill="#111229" d="M-170-70H165V-10Q-53-3-170-31Z"/>
+  <g id="eyes"><use href="#eye" transform="translate(500 355)"/><use href="#eye" transform="translate(940 355) scale(-1 1)"/></g>
+  <g id="lids"><use href="#lid" transform="translate(500 355)"/><use href="#lid" transform="translate(940 355) scale(-1 1)"/></g>
+  <path id="shut" fill="none" stroke="#ffdf48" stroke-width="18" stroke-linecap="round" d="M362 350C420 425 570 425 632 362M1078 350C1020 425 870 425 808 362"/>
+  <path id="whisk" fill="none" stroke="#111229" stroke-width="7" stroke-linecap="round" d="M250 418Q120 410 62 424M250 474Q110 490 64 526M1190 418Q1320 410 1378 424M1190 474Q1330 490 1376 526"/>
+  <path id="pawshape" d="M0 70Q265 25 527 42C567-22 684 8 688 45 775 3 830 76 797 130 870 176 836 265 768 255 755 325 694 323 643 299Q600 342 531 289 351 348 0 274Z"/>
+  <g id="pads" fill="#ff5245"><ellipse cx="613" cy="73" rx="39" ry="29" transform="rotate(12 613 73)"/><ellipse cx="725" cy="93" rx="42" ry="32" transform="rotate(-24 725 93)"/><ellipse cx="755" cy="190" rx="44" ry="31" transform="rotate(15 755 190)"/><ellipse cx="692" cy="265" rx="38" ry="26" transform="rotate(14 692 265)"/><path d="M620 130C689 109 710 186 650 202 616 210 631 272 565 247 526 232 554 201 537 171 512 124 540 89 582 113Q605 132 620 130"/></g>
+  <!-- sitting, front: the head's own outline runs on into the body; paws are the paw above, seen from the top -->
+  <g id="sitting"><g fill="none" stroke-linecap="round" stroke-width="150"><path stroke="#111229" d="M1300 1345C1640 1370 1850 1240 1760 1000"/><path stroke="#ff5245" d="M1768 1030L1760 1000"/></g><use href="#sitshape" fill="#111229"/><use href="#whisk"/>
+    <g fill="#111229" stroke="#ffdf48" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M470 1010C462 1130 452 1200 432 1262 380 1290 372 1400 450 1412H650C716 1404 716 1310 676 1270V1090M970 1010C978 1130 988 1200 1008 1262 1060 1290 1068 1400 990 1412H790C724 1404 724 1310 764 1270V1090"/><path d="M500 1400v-50M556 1404v-56M612 1400v-50M828 1400v-50M884 1404v-56M940 1400v-50"/></g></g>
+  <!-- asleep: head down, tail round the front -->
+  <g id="sleeping"><path fill="#111229" d="M330 1344C250 900 560 130 1400 110 2150 90 2560 640 2470 1080 2440 1270 2380 1344 2200 1344Z"/>
+    <path fill="none" stroke="#ffdf48" stroke-width="19" stroke-linecap="round" d="M2296 985C2280 1110 2180 1172 2040 1172H1850A85 85 0 0 0 1850 1342"/><path fill="none" stroke="#ff5245" stroke-width="150" stroke-linecap="round" d="M1886 1257H1852"/>
+    <g transform="translate(815 1010)"><use href="#pawshape" fill="#111229" stroke="#ffdf48" stroke-width="19"/><use href="#pads"/></g>
+    <g transform="translate(10 612) scale(1.02)"><use href="#headrest" fill="#111229" stroke="#ffdf48" stroke-width="38"/><use href="#headrest" fill="#111229"/><g clip-path="url(#inhead)"><use href="#ears"/><use href="#muzzle"/></g><use href="#shut"/></g></g>
+</defs></svg>
