@@ -57,7 +57,7 @@
           c=textureGrad(stock,(p+vec2(0,512))/atlas,ax*scale,ay*scale).rgb;
         else c=textureGrad(t1,p/sz,ax,ay).rgb;
       }else if(i==2){
-        if(p.x>=249. && p.y>=431. && p.y<877.)p.x+=offset;
+        if(p.x>=272. && p.y>=431. && p.y<877.)p.x+=offset;
         c=textureGrad(t2,p/sz,ax,ay).rgb;
       }else{
         if(offset>0. && p.x>=1247. && p.x<1590. && p.y>173. && p.y<337.)
@@ -137,44 +137,6 @@
       o=vec4(c*alpha,alpha);
     }`;
 
-  // Pack the extra strips once, retaining the original screenshots for the
-  // resting frames. All source rectangles are in the kit's native pixels.
-  function atlas(tv) {
-    const sheet = document.createElement('canvas');
-    sheet.width = 2048; sheet.height = 1024;
-    const ctx = sheet.getContext('2d');
-    ctx.imageSmoothingQuality = 'high';
-    ctx.fillStyle = '#102b2d';
-    ctx.fillRect(0, 0, 2048, 1024);
-    // Continue Watching. The TV capture includes both live cards beyond
-    // the desktop crop. Cut between cards and scale them uniformly.
-    ctx.drawImage(gateImg, 0, 448, 1298, 249, 0, 0, 1298, 249);
-    ctx.drawImage(tv, 1081, 432, 519, 208, 1298, 5, 622.8, 249.6);
-
-    // The complete Unfinished series card sits just above Your channels.
-    ctx.drawImage(gateImg, 0, 700, 1440, 61, 0, 280, 1440, 61);
-    ctx.drawImage(tv, 32, 688, 270, 188, 38, 339, 324, 225.6);
-
-    // Handset row. Keep the device bezel, app bar and tabs stationary.
-    const devices = shots[3].querySelector('img');
-    ctx.drawImage(devices, 1247, 167, 216, 177, 7, 629, 216, 177);
-    for (let i = 1; i <= 3; i++) {
-      ctx.drawImage(gateImg, 48 + 314 * i, 467, 300, 211, 20 + 206 * i, 643, 198, 139.26);
-    }
-    // Small amber edge codes. The four actual frames are counted 01–04.
-    ctx.fillStyle = '#000';
-    ctx.fillRect(1460, 276, 400, 350);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 60px "DM Sans Variable", sans-serif';
-    for (let i = 0; i < 4; i++) {
-      const y = 320 + i * 72;
-      ctx.fillText('0' + (i + 1), 1518, y + 53);
-      ctx.beginPath();
-      ctx.moveTo(1606, y + 11); ctx.lineTo(1637, y + 32); ctx.lineTo(1606, y + 53);
-      ctx.fill();
-    }
-    return sheet;
-  }
   // The device pixels the film is drawn at, and how much of a screen it reaches past the
   // top and bottom of the window.
   let sharp = 1.75;
@@ -187,7 +149,7 @@
 
   // One step at a time, so opening the page never holds up a tap or a scroll.
   const breath = () => new Promise((go) => setTimeout(go, 0));
-  async function start(tv) {
+  async function start(stock) {
     gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power', preserveDrawingBuffer: inPage() });
     if (!gl) throw new Error('no WebGL2');
     kept = gl.getContextAttributes().preserveDrawingBuffer;
@@ -202,7 +164,7 @@
     const pictures = [gateImg, ...shots.slice(1).map((s) => s.querySelector('img'))];
     for (let i = 0; i < 5; i++) {
       await breath();
-      const img = i === 4 ? atlas(tv) : half ? await small(pictures[i]) : pictures[i];
+      const img = i === 4 ? stock : half ? await small(pictures[i]) : pictures[i];
       await breath();
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -494,13 +456,15 @@
   }, { passive: true });
   addEventListener('load', async () => {
     try {
-      const tv = shots[0].querySelector('img');
-      const imgs = [tv, gateImg, ...shots.slice(1).map((s) => s.querySelector('img'))];
+      // What shows beyond the pictures' edges while they play (scripts/film-pictures.cjs).
+      const stock = new Image();
+      stock.src = '/home/stock.webp';
+      const imgs = [stock, gateImg, ...shots.map((s) => s.querySelector('img'))];
       imgs.forEach((i) => { i.loading = 'eager'; });
       await Promise.all([document.fonts.ready, ...imgs.map((i) => i.decode())]);
       await new Promise((go) => window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1000 }) : setTimeout(go, 100));
       if (quiet.matches) return;
-      await start(tv);
+      await start(stock);
       if (quiet.matches || !root.classList.contains('live')) return stop();
       ready = true; root.classList.add('running'); measure();
       const sizes = new ResizeObserver(measure);

@@ -39,8 +39,9 @@ description and share picture from `components/Head.astro`.
 - `src/home/home.css`: the page's styles.
 - `src/home/projection.js`: the menu, and the screen that grows as you scroll.
 - `src/home/film.js`: the moving film, drawn with WebGL2 without a library. The view being read plays
-  for about seven seconds, from the page's own screenshots; the crops in `atlas()` and `picture()`
-  are in the screenshots' pixels, so recheck them after a retake. With a mouse on a wide window
+  for about seven seconds, from the page's own screenshots and `public/home/stock.webp`,
+  the rest of each row that scrolls by. Recheck `scripts/film-pictures.cjs` and `picture()` when the
+  app's layout changes. With a mouse on a wide window
   the film moves with the scroll. On touch screens and up to 1000 px wide it's part of the page, drawn
   once and scrolled by the browser: a script there always runs behind the finger.
 - `public/home/`: the scenery, and the still curls of film.
@@ -66,11 +67,11 @@ both lines. `draft: true` keeps a page out of the build until its feature is on.
 
 `public/shots/` holds the site's own screenshots, taken on the demo server (open-licensed films and
 public-domain classics) as its `screenshots` account: `home-desktop` (Home at 1440),
-`home-shelves` (the same page scrolled to Your channels), `home-tv` (1920, keyboard
-focus on the Continue Watching row, the backdrop following it), `home-phone`
-(390, three tabs) and `live-tv` (the guide with the Guide | Recordings switch).
-`devices` is `home-tv` and `home-phone` side by side, for the home page. Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` writes the PNGs
-(the TV shot focuses a next-episode card), then convert each to JPEG.
+`home-shelves` (Your channels and New films), `home-tv` (keyboard focus on a next-episode card, the
+backdrop following it), `live-tv` (the guide) and `devices` (`home-tv` and a phone side by side).
+Retake them when the UI changes: `node scripts/demo-shots.cjs <dir>` takes them, with the rows
+scrolled along for the home page's film, and `node scripts/film-pictures.cjs <dir>` makes the
+site's pictures from them.
 
 ## Settings
 
