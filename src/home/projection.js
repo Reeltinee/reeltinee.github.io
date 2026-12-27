@@ -33,7 +33,7 @@ function project() {
   previous = t;
   const start = small.matches ? 77/94 : .78;
   const drive = t*t*(3-2*t);
-  tour.style.setProperty('--scale', start + (1-start)*drive);
+  theater.style.setProperty('--scale', start + (1-start)*drive);
   theater.style.setProperty('--drive', drive);
 }
 function measure() {

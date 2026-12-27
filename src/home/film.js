@@ -12,6 +12,7 @@
   const smooth = (v, a, b) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   // Even speed with soft ends: the picture lets go of the page, waits, and lands.
   const glide = (t) => { const e = .22, c = 1 / (1 - e); return t < e ? c * t * t / (2 * e) : t > 1 - e ? 1 - c * (1 - t) ** 2 / (2 * e) : c * (t - e / 2); };
+  const touch = matchMedia('(pointer: coarse)');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const EDGE = .065, PAD = .049, ROWS = 240, FLOATS = 9;
 
@@ -174,6 +175,8 @@
   // top and bottom of the window.
   let sharp = 1.75;
   const REACH = .22;
+  const rest = [-1, 1, 0, 1];
+  let shown = rest;
   let gl, u, data, g = null, last = scrollY, speed = 0, running = false, ready = false;
 
   // One step at a time, so opening the page never holds up a tap or a scroll.
@@ -220,12 +223,13 @@
   function measure() {
     const vw = root.clientWidth, stacked = vw <= 1000, dpr = Math.min(devicePixelRatio || 1, sharp);
     // A phone's toolbars come and go while it scrolls: keep the taller window's size.
-    const vh = stacked && g && g.vw === vw ? Math.max(g.vh, innerHeight) : innerHeight;
+    const vh = touch.matches && g && g.vw === vw && innerHeight > g.vh * .75 ? Math.max(g.vh, innerHeight) : innerHeight;
     const reach = Math.round(vh * REACH), pw = Math.round(vw * dpr), ph = Math.round((vh + 2 * reach) * dpr);
-    if (canvas.width !== pw || canvas.height !== ph) {
+    const resized = canvas.width !== pw || canvas.height !== ph;
+    if (resized) {
       canvas.width = pw; canvas.height = ph;
-      canvas.style.width = vw + 'px'; canvas.style.height = vh + 2 * reach + 'px';
     }
+    canvas.style.width = vw + 'px'; canvas.style.height = vh + 2 * reach + 'px';
     const base = film.getBoundingClientRect().top + scrollY;
     const W = shots[0].offsetWidth, edge = W * EDGE, pad = W * PAD;
     const boxes = shots.map((s) => { const r = s.querySelector('img').getBoundingClientRect(); return { top: r.top + scrollY, h: r.height, w: r.width, x: r.left + r.width / 2 - vw / 2 }; });
@@ -250,7 +254,12 @@
     const into = { x: 0, a: T * 4, w: sw, m: sw * EDGE };
     keys.push({ s: end - 20, ...into }, { s: end, ...into });
     const from = tour - 48, to = Math.max(from + 200, boxes[0].top - (stacked ? vh * .17 : (vh - boxes[0].h) / 2));
-    g = { vw, vh, dpr, reach, base, edge, boxes, crop, keys, screen, lip, rim, end, from, to, bend: stacked ? .3 : 1, deep: stacked ? Math.min(1, 390 / vw) : 1 };
+    // In a tall window the first view shows before any scrolling: it stands still until the film moves.
+    const early = boxes[0].top < vh;
+    root.classList.toggle('early', early);
+    g = { vw, vh, dpr, reach, base, early, edge, boxes, crop, keys, screen, lip, rim, end, from, to, bend: stacked ? .3 : 1, deep: stacked ? Math.min(1, 390 / vw) : 1 };
+    // A new size empties the canvas: fill it before it is shown.
+    if (resized) draw(scrollY, speed, shown);
     wake();
   }
 
@@ -263,9 +272,11 @@
 
   function draw(y, v, motion) {
     const { vw, vh, boxes, screen } = g, first = boxes[0];
+    shown = motion;
     const on = y > g.from && y < g.end;
     canvas.hidden = !on;
     root.classList.toggle('unspooling', on);
+    root.classList.toggle('rolling', on || !g.early || y > g.from);
     if (!on) return;
     // The canvas lies on the page and scrolls with it, so the film keeps up with a finger even
     // when a frame is late.
@@ -288,7 +299,8 @@
       const side = g.bend < 1 ? Math.sin(k.a) ** 2 : 0;
       const turn = k.a + (Math.sin(s * .0055 + 2) * v * .4 * free + loose * loose * .3) * (1 - side);
       const c = Math.cos(turn), n = Math.sin(turn), R = k.w / 2, D = R * n * g.deep;
-      const tilt = g.bend < 1 ? -D * yv / 1500 * side : D * .21 * Math.exp(-4 * (yv/H) ** 2);
+      // In a tall window perspective would fold the turns far from the middle over themselves.
+      const tilt = g.bend < 1 ? -D * yv / 1500 * side : D * .21 * Math.exp(-4 * (yv/H) ** 2) - D * (yv - clamp(yv, -450, 450)) / 1500;
       // The screen glows by itself; under its edge the film starts in shadow.
       const shade = s > g.lip ? .45 + .55 * smooth(s, g.lip + g.rim, g.lip + g.rim + 90) : 1;
       const light = (.3 + .7 * Math.abs(c) + .34 * Math.max(0, Math.sin(turn * 2)) ** 5 * Math.min(1, free * 2)) * shade - far * .2;
@@ -311,7 +323,6 @@
   // near the boundary so a reversal always meets the original screen.
   const holds = [[3.6,4.72],[2.42,4.18],[3.45,4.05],[3.74,4.5]];
   let current = -1, began = 0, lastDip = -Infinity, timer = 0, dip = false;
-  const rest = [-1, 1, 0, 1];
   function playback(y, now) {
     const phone = g.bend < 1;
     const focus = g.vh * (phone ? .33 : .50);
@@ -399,7 +410,7 @@
     if (document.hidden) { current = -1; speed = 0; }
     else wake();
   });
-  function stop() { clearTimeout(timer); ready = false; canvas.hidden = true; root.classList.remove('live', 'running', 'unspooling'); }
+  function stop() { clearTimeout(timer); ready = false; canvas.hidden = true; root.classList.remove('live', 'running', 'early', 'rolling', 'unspooling'); }
 
   canvas.addEventListener('webglcontextlost', stop);
   quiet.addEventListener('change', () => { if (quiet.matches) stop(); });
