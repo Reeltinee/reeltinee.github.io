@@ -94,8 +94,21 @@ void main(){
   let last = 0;
   function tick(now) { raf = 0; const k = 1 - Math.exp(-Math.min(.25, last ? (now - last) / 1000 : .016) * 14); last = now; const g = target(), d = g - cur; cur = Math.abs(d) < .0004 ? g : cur + d * k; draw(cur); if (cur !== g || settle) raf = requestAnimationFrame(tick); else last = 0; }
   const ask = () => { if (live) raf ||= requestAnimationFrame(tick); };
+  // the page gets longer or shorter above whoever is reading further down: keep their place
+  // (after a reload or Back, that is where they left it: the page restores it, not the browser, which doesn't know the scene is coming)
+  const fresh = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+  const place = { get y() { try { return +sessionStorage.homeY || 0; } catch { return 0; } }, set y(v) { try { sessionStorage.homeY = v; } catch {} } };
+  let back = fresh ? 0 : place.y;
+  addEventListener('pagehide', () => { place.y = live ? Math.round(scrollY) : 0; });
+  function keep(change) {
+    const next = scene.nextElementSibling, y = next.getBoundingClientRect().top; root.style.overflowAnchor = 'none'; change();
+    if (back) scrollTo({ top: back, behavior: 'instant' });
+    else if (y <= 1) scrollBy({ top: next.getBoundingClientRect().top - y, behavior: 'instant' });
+    back = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.style.removeProperty('overflow-anchor')));
+  }
   function rest() {                         // back to the page as it is without scripts
-    live = false; cancelAnimationFrame(raf); raf = 0; root.classList.remove('live', 'near', 'done', 'cat-in');
+    live = false; history.scrollRestoration = 'auto'; cancelAnimationFrame(raf); raf = 0; keep(() => root.classList.remove('live', 'near', 'done', 'cat-in'));
     for (const e of [pixel, head]) { e.removeAttribute('style'); e.inert = false; }
     cat.removeAttribute('style'); for (const e of [face, ear1, ear2]) e.removeAttribute('transform');
   }
@@ -104,7 +117,7 @@ void main(){
   const ruler = document.createElement('div'); ruler.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;top:0';
   function fits() { document.body.append(ruler); const h = ruler.offsetHeight; ruler.remove(); return h >= 622; }
   function start() {
-    live = true; root.classList.add('live'); measure(); load(); shown = -1; cur = target(); draw(cur); requestAnimationFrame(() => requestAnimationFrame(() => { if (live) { shown = -1; draw(cur); } }));
+    live = true; history.scrollRestoration = 'manual'; keep(() => root.classList.add('live')); measure(); load(); shown = -1; cur = target(); draw(cur); requestAnimationFrame(() => requestAnimationFrame(() => { if (live) { shown = -1; draw(cur); } }));
   }
   function resized() {
     if (over) return;
@@ -117,8 +130,8 @@ void main(){
   Promise.all([img.decode().catch(() => {}), document.fonts.load('700 60px Barlow', 'You')]).then(() => {
     if (still.matches) return;
     if (fits()) start();
-    // the scene has just made the page longer, so a link into it has to land again
-    if (live && ['#continue', '#shelves'].includes(location.hash) && performance.getEntriesByType('navigation')[0]?.type === 'navigate') $(location.hash).scrollIntoView();
+    // a link to the end of the scene has to land again: the scene has just moved it
+    if (live && ['#continue', '#shelves'].includes(location.hash) && fresh) $(location.hash).scrollIntoView();
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', resized);
     // "Skip to content" goes to the end of the scene, where the view it leads to is whole
     $('.skip').addEventListener('click', e => { if (!live) return; e.preventDefault(); view.focus({ preventScroll: true }); $('#continue').scrollIntoView(); });
